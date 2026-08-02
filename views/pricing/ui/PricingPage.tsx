@@ -25,10 +25,37 @@ export function PricingPage() {
           <b>sotuv narxining o‘zidan</b> ushlanadi — tannarx ustiga qo‘shilmaydi.
           Shuning uchun ularni oddiy qo‘shish bilan hisoblab bo‘lmaydi:
         </p>
-        <p className="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-center font-mono text-[13px] text-slate-700">
-          Sotuv = (tannarx + foyda + upakovka + logistika) ÷ (1 − jami foiz)
+
+        <div className="mt-3 space-y-2">
+          <Formula
+            title="Sotuv narxini topish"
+            body="Sotuv = (tannarx + foyda + upakovka + logistika) ÷ (1 − jami foiz)"
+          />
+          <Formula
+            title="Tannarxni topish (teskari)"
+            body="Tannarx = sotuv × (1 − jami foiz) − foyda − upakovka − logistika"
+          />
+        </div>
+
+        <p className="mt-3 text-[12.5px] leading-relaxed text-slate-500">
+          Ikkala yo‘nalish bitta tenglamaning ikki tomoni — shuning uchun
+          birining natijasini ikkinchisiga qo‘ysangiz, boshlang‘ich qiymat
+          qaytadi.
         </p>
       </section>
+    </div>
+  );
+}
+
+function Formula({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="rounded-xl bg-slate-50 px-4 py-3">
+      <p className="text-[12px] font-semibold tracking-wider text-slate-400 uppercase">
+        {title}
+      </p>
+      <p className="mt-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap text-slate-700">
+        {body}
+      </p>
     </div>
   );
 }

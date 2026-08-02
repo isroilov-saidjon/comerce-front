@@ -3,13 +3,29 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 /**
+ * Hisob yo'nalishi.
+ *
+ * `sell` — tannarx ma'lum, sotuv narxi qidiriladi (to'g'ri yo'nalish).
+ * `cost` — sotuv narxi ma'lum, tannarx qidiriladi (teskari yo'nalish).
+ */
+export type CalculatorMode = 'sell' | 'cost';
+
+const MODES: readonly CalculatorMode[] = ['sell', 'cost'];
+
+/**
  * Kalkulyator formasi holati.
  *
  * Qiymatlar satr sifatida saqlanadi — input bo'sh bo'lishi ham mumkin
  * (`'0'` emas, `''`), aks holda foydalanuvchi maydonni tozalay olmaydi.
+ *
+ * Ikkala rejim bitta forma ustida ishlaydi: foyda, xarajatlar va foizlar
+ * umumiy, faqat `cost` va `sell` maydonlaridan biri kiritiladi, ikkinchisi
+ * hisoblanadi. Shunda rejimni almashtirganda kiritilgan ma'lumot yo'qolmaydi.
  */
 export interface CalculatorForm {
+  mode: CalculatorMode;
   cost: string;
+  sell: string;
   profit: string;
   packaging: string;
   logistics: string;
@@ -19,12 +35,17 @@ export interface CalculatorForm {
   tax: string;
 }
 
+/** Satr maydonlar — `mode`dan farqli, ular erkin matn sifatida tiklanadi. */
+export type CalculatorField = Exclude<keyof CalculatorForm, 'mode'>;
+
 /**
  * Sukut qiymatlari — `kundalik` loyihasidagi kalkulyator bilan bir xil
  * (u yerda marketplace sozlamasi bo'lmaganda ishlatiladigan qiymatlar).
  */
 export const DEFAULT_FORM: Readonly<CalculatorForm> = Object.freeze({
+  mode: 'sell' as CalculatorMode,
   cost: '',
+  sell: '',
   profit: '',
   packaging: '2500',
   logistics: '8000',
@@ -63,11 +84,19 @@ function readFromStorage(): CalculatorForm {
 
     // Faqat ma'lum maydonlar va faqat satrlar olinadi — eski yoki buzilgan
     // yozuv formani sindirmasligi kerak.
-    const restored = { ...DEFAULT_FORM };
+    const source = parsed as Record<string, unknown>;
+    const restored: CalculatorForm = { ...DEFAULT_FORM };
 
     for (const key of Object.keys(DEFAULT_FORM) as (keyof CalculatorForm)[]) {
-      const value = (parsed as Record<string, unknown>)[key];
+      if (key === 'mode') continue;
+
+      const value = source[key];
       if (typeof value === 'string') restored[key] = value;
+    }
+
+    // `mode` — cheklangan qiymatlar to'plami, shuning uchun alohida.
+    if (MODES.includes(source.mode as CalculatorMode)) {
+      restored.mode = source.mode as CalculatorMode;
     }
 
     return restored;
@@ -115,18 +144,24 @@ function update(changes: Partial<CalculatorForm>): void {
 
 export function useCalculatorForm(): {
   form: CalculatorForm;
-  setField: (key: keyof CalculatorForm, value: string) => void;
+  setField: (key: CalculatorField, value: string) => void;
+  setMode: (mode: CalculatorMode) => void;
   reset: () => void;
 } {
   const form = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const setField = useCallback((key: keyof CalculatorForm, value: string) => {
+  const setField = useCallback((key: CalculatorField, value: string) => {
     update({ [key]: value });
   }, []);
 
-  const reset = useCallback(() => {
-    update(DEFAULT_FORM);
+  const setMode = useCallback((mode: CalculatorMode) => {
+    update({ mode });
   }, []);
 
-  return { form, setField, reset };
+  /** Tozalash rejimni saqlab qoladi — foydalanuvchi shu yerda ishlayapti. */
+  const reset = useCallback(() => {
+    update({ ...DEFAULT_FORM, mode: getSnapshot().mode });
+  }, []);
+
+  return { form, setField, setMode, reset };
 }

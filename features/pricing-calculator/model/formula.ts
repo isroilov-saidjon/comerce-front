@@ -24,6 +24,11 @@
  * ularni tannarx ustiga qo'shib bo'lmaydi:
  *
  *     Sotuv = (tannarx + foyda + upakovka + logistika) / (1 − jamiFoiz)
+ *
+ * Teskari yo'nalish (sotuv narxi ma'lum, tannarx qidiriladi) shu tenglamadan
+ * to'g'ridan-to'g'ri kelib chiqadi:
+ *
+ *     Tannarx = Sotuv × (1 − jamiFoiz) − foyda − upakovka − logistika
  */
 
 export interface SellPriceInput {
@@ -94,5 +99,65 @@ export function calculateSellPrice(
     deductionSum: (sellPrice * totalPercent) / 100,
     profitPercent:
       input.costSum > 0 ? (input.profitSum / input.costSum) * 100 : 0,
+  };
+}
+
+// --- Teskari yo'nalish: sotuv narxi ma'lum, tannarx qidiriladi ---
+
+export interface CostPriceInput {
+  /** Uzum'dagi (yoki mo'ljallangan) sotuv narxi, so'mda. */
+  sellPrice: number;
+  /** Shu narxda olinishi kerak bo'lgan foyda, so'mda. */
+  profitSum: number;
+  packaging: number;
+  logistics: number;
+  miscPercent: number;
+  marketingPercent: number;
+  taxBankPercent: number;
+  commissionPercent: number;
+}
+
+export interface CostPriceResult {
+  /** Mahsulotni ko'pi bilan shu narxga sotib olish mumkin. */
+  maxCost: number;
+  /** Ushlanmalardan keyin sotuvchiga qaytadigan summa. */
+  netReceived: number;
+  deductionSum: number;
+  totalPercent: number;
+  /** Foyda topilgan tannarxga nisbatan, foizda. */
+  profitPercent: number;
+  /**
+   * `false` — bu sotuv narxida ko'rsatilgan foyda va xarajatlarni qoplab
+   * bo'lmaydi (tannarx uchun joy qolmaydi yoki manfiy chiqadi).
+   */
+  isViable: boolean;
+}
+
+/**
+ * Berilgan sotuv narxida maqsad foydani olish uchun tannarx qanchagacha
+ * bo'lishi mumkinligini hisoblaydi.
+ *
+ * Ushlanmalar 100% dan oshsa `null` qaytaradi.
+ */
+export function calculateCostPrice(
+  input: CostPriceInput,
+): CostPriceResult | null {
+  const totalPercent = totalDeductionPercent(input);
+
+  if (totalPercent >= MAX_TOTAL_PERCENT) return null;
+
+  const netReceived = input.sellPrice * (1 - totalPercent / 100);
+  const maxCost =
+    netReceived - input.profitSum - input.packaging - input.logistics;
+
+  if (!Number.isFinite(maxCost)) return null;
+
+  return {
+    maxCost,
+    netReceived,
+    deductionSum: (input.sellPrice * totalPercent) / 100,
+    totalPercent,
+    profitPercent: maxCost > 0 ? (input.profitSum / maxCost) * 100 : 0,
+    isViable: maxCost > 0,
   };
 }
