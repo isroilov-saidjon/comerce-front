@@ -5,3 +5,4 @@ export {
   getApiErrorStatus,
   type ApiError,
 } from './api-error';
+export type { PageQuery, Paginated } from './pagination';

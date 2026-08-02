@@ -1,4 +1,14 @@
-/** Sana/vaqt formatlash — barcha sahifalarda bir xil ko'rinish uchun. */
+/** Sana/vaqt va son formatlash — barcha sahifalarda bir xil ko'rinish uchun. */
+
+const numberFormatter = new Intl.NumberFormat('uz-UZ');
+
+/** Butun songa yaxlitlab, mingliklarni ajratib ko'rsatadi. */
+export function formatNumber(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+
+  return numberFormatter.format(Math.round(value));
+}
+
 
 const dateTimeFormatter = new Intl.DateTimeFormat('uz-UZ', {
   day: '2-digit',

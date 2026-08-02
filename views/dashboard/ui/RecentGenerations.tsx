@@ -1,12 +1,14 @@
 'use client';
 
-import { RefreshCw, Sparkles } from 'lucide-react';
+import { Plus, RefreshCw, Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 import {
   GenerationStatusBadge,
   type GenerationRequestListItem,
 } from '@/entities/generation';
 import { getApiErrorMessage, type ApiError } from '@/shared/api';
+import { ROUTES } from '@/shared/config/routes';
 import { formatRelative } from '@/shared/lib/format';
 import {
   Alert,
@@ -80,29 +82,40 @@ export function RecentGenerations({
           icon={<Sparkles className="size-5" />}
           title="Hali generatsiya yo‘q"
           description="Mahsulot rasmini yuklab, birinchi kartochkani generatsiya qiling."
+          action={
+            <Link
+              href={ROUTES.generationNew}
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            >
+              <Plus className="size-4" />
+              Yangi generatsiya
+            </Link>
+          }
         />
       ) : (
         <ul className="divide-y divide-slate-100">
           {items.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-slate-50/70"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-medium text-slate-900">
-                  {item.category?.name ?? 'Kategoriyasiz'}
-                </p>
-                <p className="mt-0.5 truncate text-[12.5px] text-slate-500">
-                  {item.totalImages} ta variant
-                  {item.errorMessage ? ` · ${item.errorMessage}` : ''}
-                </p>
-              </div>
+            <li key={item.id}>
+              <Link
+                href={`${ROUTES.generations}/${item.id}`}
+                className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-slate-50/70"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13.5px] font-medium text-slate-900">
+                    {item.category?.name ?? 'Kategoriyasiz'}
+                  </p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-slate-500">
+                    {item.totalImages} ta variant
+                    {item.errorMessage ? ` · ${item.errorMessage}` : ''}
+                  </p>
+                </div>
 
-              <GenerationStatusBadge status={item.status} />
+                <GenerationStatusBadge status={item.status} />
 
-              <span className="w-24 shrink-0 text-right text-[12.5px] text-slate-400 tabular-nums">
-                {formatRelative(item.createdAt)}
-              </span>
+                <span className="w-24 shrink-0 text-right text-[12.5px] text-slate-400 tabular-nums">
+                  {formatRelative(item.createdAt)}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

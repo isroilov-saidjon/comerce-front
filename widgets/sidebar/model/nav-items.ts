@@ -1,4 +1,5 @@
 import {
+  Calculator,
   FolderTree,
   LayoutDashboard,
   Package,
@@ -58,7 +59,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         label: 'Generatsiyalar',
         icon: Sparkles,
         permissions: [PERMISSIONS.GENERATION_RUN],
-        soon: true,
       },
       {
         href: ROUTES.publishJobs,
@@ -66,6 +66,12 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         icon: Send,
         permissions: [PERMISSIONS.UZUM_PUBLISH],
         soon: true,
+      },
+      {
+        // Ruxsat talab qilmaydi — kalkulyator hech qanday ma'lumot olmaydi.
+        href: ROUTES.pricing,
+        label: 'Narx kalkulyatori',
+        icon: Calculator,
       },
     ],
   },
