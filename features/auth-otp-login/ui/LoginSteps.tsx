@@ -1,0 +1,61 @@
+'use client';
+
+import { Check } from 'lucide-react';
+
+import { LOGIN_SESSION_STATUS, type LoginSessionStatus } from '@/entities/session';
+import { cn } from '@/shared/lib/cn';
+
+const STEPS = [
+  'Botga o‘ting va /start bosing',
+  'Telefon raqamingizni ulashing',
+  'Bot bergan kodni kiriting',
+] as const;
+
+/** Sessiya holati → nechanchi qadam faol (0 dan boshlab). */
+const STEP_INDEX: Record<LoginSessionStatus, number> = {
+  [LOGIN_SESSION_STATUS.WAITING_BOT]: 0,
+  [LOGIN_SESSION_STATUS.WAITING_PHONE]: 1,
+  [LOGIN_SESSION_STATUS.WAITING_APPROVAL]: 1,
+  [LOGIN_SESSION_STATUS.OTP_SENT]: 2,
+  [LOGIN_SESSION_STATUS.CONSUMED]: 3,
+};
+
+export function LoginSteps({ status }: { status: LoginSessionStatus }) {
+  const current = STEP_INDEX[status];
+
+  return (
+    <ol className="space-y-2.5">
+      {STEPS.map((step, index) => {
+        const done = index < current;
+        const active = index === current;
+
+        return (
+          <li key={step} className="flex items-center gap-2.5">
+            <span
+              className={cn(
+                'flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors',
+                done && 'bg-emerald-500 text-white',
+                active && 'bg-blue-600 text-white',
+                !done && !active && 'bg-slate-200 text-slate-500',
+              )}
+            >
+              {done ? <Check className="size-3" strokeWidth={3} /> : index + 1}
+            </span>
+            <span
+              className={cn(
+                'text-[13px] transition-colors',
+                active ? 'font-medium text-slate-900' : 'text-slate-500',
+                done && 'text-slate-400 line-through decoration-slate-300',
+              )}
+            >
+              {step}
+            </span>
+            {active ? (
+              <span className="ml-auto flex size-1.5 shrink-0 animate-pulse rounded-full bg-blue-500" />
+            ) : null}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

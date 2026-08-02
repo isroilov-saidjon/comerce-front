@@ -1,9 +1,8 @@
-import React from 'react'
+import { redirect } from 'next/navigation';
 
-const Page = () => {
-  return (
-    <div>Page</div>
-  )
+import { ROUTES } from '@/shared/config/routes';
+
+/** Ildiz — boshqaruv paneliga; login kerak bo'lsa `AuthGuard` yo'naltiradi. */
+export default function RootPage() {
+  redirect(ROUTES.dashboard);
 }
-
-export default Page

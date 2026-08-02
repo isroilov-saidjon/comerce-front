@@ -17,6 +17,12 @@ Frontend hech qanday biznes mantiq, DB so'rovi yoki maxfiy kalit (Uzum token, AI
 saqlamaydi/ishlatmaydi — bularning barchasi backend repo'sida. Yakuniy/qaytarib bo'lmaydigan
 harakatlar (publish, narx tasdiqlash) uchun UI har doim ikki bosqichli tasdiq ko'rsatadi.
 
+## Arxitektura
+Kod Feature-Sliced Design bo'yicha tashkil qilingan (`app → views → widgets → features →
+entities → shared`). Batafsil: `AGENTS.md`, "Kod tuzilishi" bo'limi.
+Holat boshqaruvi — Redux Toolkit; barcha backend so'rovlari `shared/api`dagi RTK Query
+`baseApi` orqali (401 → refresh → qayta urinish shu qatlamda avtomatik).
+
 ## Backend bilan bog'lanish
 API kontrakti backend repo'sida Swagger/OpenAPI sifatida yuritiladi. Kontrakt o'zgarganda
 backend jamoasi PR tavsifida xabar beradi; shu asosda bu repo'dagi API klient/tiplar

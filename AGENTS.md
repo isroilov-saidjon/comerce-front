@@ -17,18 +17,33 @@ cp .env.example .env   # NEXT_PUBLIC_API_URL va h.k. — hech qanday maxfiy kali
 bun run dev
 ```
 
-## Kod tuzilishi
+## Kod tuzilishi — Feature-Sliced Design (FSD)
 
 ```
-app/
-  (auth)/login/  dashboard/  products/new/  products/[id]/generate/
-  products/[id]/publish/  publish-jobs/  admin/permissions/  profile/
-components/
-  forms/ generation/ publish/ admin/
-lib/
-  api-client.ts   # yagona backend chaqiruv qatlami
-  schemas/        # zod validatsiya (backend DTO bilan mos)
+app/                  # Next.js App Router + provider'lar (FSD "app" qatlami)
+  _providers/         # StoreProvider, SessionProvider
+  (auth)/login/       # ochiq sahifalar
+  (app)/dashboard/    # AuthGuard + AppShell ichidagi sahifalar
+views/                # FSD "pages" qatlami (nom band bo'lgani uchun `views`)
+  login/  dashboard/
+widgets/              # mustaqil UI bloklari
+  app-shell/  sidebar/
+features/             # foydalanuvchi harakatlari
+  auth-otp-login/  auth-logout/  auth-guard/
+entities/             # domen modellari
+  session/  user/  generation/
+shared/               # qayta ishlatiladigan baza
+  api/                # baseApi (RTK Query) — yagona backend chaqiruv qatlami
+  store/              # Redux store + tiplashtirilgan hook'lar
+  config/  lib/  ui/
 ```
+
+Import yo'nalishi faqat pastga: `app → views → widgets → features → entities → shared`.
+Yagona ataylab qilingan istisno — `shared/store/root-store.ts` (kompozitsiya ildizi,
+slice'larni yig'adi); sababi faylning o'zida izohlangan.
+
+Har bir slice `index.ts` (public API) orqali eksport qiladi — boshqa slice'ning
+ichki fayliga to'g'ridan-to'g'ri murojaat qilinmaydi.
 
 ## Test
 
@@ -43,8 +58,9 @@ avtomatik test bilan tekshirilgan bo'lishi kerak.
 
 ## Qat'iy qoidalar (agent har doim rioya qiladi)
 
-1. **Faqat `lib/api-client.ts` orqali**: hech qanday komponent to'g'ridan-to'g'ri boshqa
-   manzilga (Gemini, Uzum) `fetch` qilmaydi — faqat backend'ga.
+1. **Faqat `shared/api` orqali**: hech qanday komponent to'g'ridan-to'g'ri boshqa
+   manzilga (Gemini, Uzum) `fetch` qilmaydi — faqat backend'ga. Yangi endpoint
+   tegishli entity/feature ichida `baseApi.injectEndpoints(...)` bilan qo'shiladi.
 2. **Maxfiy kalit yo'q**: `.env`da yoki kodda Uzum/AI API kaliti, backend'ning shifrlash
    siri kabi narsalar hech qachon bo'lmaydi. Agent bunday narsa qo'shishni so'ralsa,
    backend repo'siga yo'naltiradi.
