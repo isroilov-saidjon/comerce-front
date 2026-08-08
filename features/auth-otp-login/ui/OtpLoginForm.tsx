@@ -1,6 +1,14 @@
 'use client';
 
-import { ArrowRight, KeyRound, RotateCw, Send } from 'lucide-react';
+import {
+  ArrowRight,
+  Info,
+  KeyRound,
+  OctagonX,
+  RotateCw,
+  Send,
+  TriangleAlert,
+} from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
@@ -13,7 +21,14 @@ import { getApiErrorMessage, getApiErrorStatus } from '@/shared/api';
 import { ROUTES } from '@/shared/config/routes';
 import { writeTokens } from '@/shared/lib/token-storage';
 import { useAppDispatch } from '@/shared/store';
-import { Alert, Button, Skeleton } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Button,
+  Field,
+  Skeleton,
+} from '@/shared/ui';
 import { clearLoginSession } from '../model/login-session-storage';
 import { useLoginSession } from '../model/use-login-session';
 import { OTP_CODE_LENGTH, otpCodeSchema } from '../model/schema';
@@ -85,12 +100,13 @@ export function OtpLoginForm() {
 
   if (session.createError) {
     return (
-      <Alert
-        tone="error"
-        title="Kirish sessiyasini boshlab bo‘lmadi"
-        action={
+      <Alert variant="destructive">
+        <OctagonX />
+        <AlertTitle>Kirish sessiyasini boshlab bo‘lmadi</AlertTitle>
+        <AlertDescription>
+          <p>{getApiErrorMessage(session.createError)}</p>
           <Button
-            variant="secondary"
+            variant="outline"
             size="sm"
             onClick={() => {
               session.restart();
@@ -98,74 +114,86 @@ export function OtpLoginForm() {
           >
             Qayta urinish
           </Button>
-        }
-      >
-        {getApiErrorMessage(session.createError)}
+        </AlertDescription>
       </Alert>
     );
   }
 
   if (session.isExpired) {
     return (
-      <Alert
-        tone="warning"
-        title="Havola eskirgan"
-        action={
+      <Alert variant="warning">
+        <TriangleAlert />
+        <AlertTitle>Havola eskirgan</AlertTitle>
+        <AlertDescription>
+          <p>Kirish sessiyasi muddati tugadi. Yangi havola oling.</p>
           <Button
             size="sm"
-            icon={<RotateCw className="size-3.5" />}
             onClick={() => {
               setCode('');
               setError(null);
               session.restart();
             }}
           >
+            <RotateCw />
             Qaytadan
           </Button>
-        }
-      >
-        Kirish sessiyasi muddati tugadi. Yangi havola oling.
+        </AlertDescription>
       </Alert>
     );
   }
 
   return (
     <div className="space-y-5">
+      <div className="text-center">
+        <p className="font-display text-lg font-bold">Kodni kiriting</p>
+        <p className="mt-1.5 text-sm text-muted-foreground/70">
+          Telegram botga yuborilgan 6 xonali kod
+        </p>
+      </div>
+
       {session.botUrl ? (
-        <a
-          href={session.botUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-3 rounded-xl bg-blue-600 px-4 py-3 text-white shadow-sm shadow-blue-600/25 transition-colors hover:bg-blue-700"
-        >
-          <Send className="size-[18px] shrink-0" />
-          <span className="text-sm font-medium">Telegram orqali kirish</span>
-          <ArrowRight className="ml-auto size-4 shrink-0 opacity-70" />
-        </a>
+        <Button asChild size="lg" className="w-full justify-start">
+          <a href={session.botUrl} target="_blank" rel="noreferrer">
+            <Send />
+            <span>Telegram orqali kirish</span>
+            <ArrowRight className="ml-auto opacity-70" />
+          </a>
+        </Button>
       ) : (
-        <Alert tone="warning" title="Bot havolasi sozlanmagan">
-          Backend’da <code>TELEGRAM_BOT_USERNAME</code> ko‘rsatilmagan — botga
-          o‘tish havolasi mavjud emas.
+        <Alert variant="warning">
+          <TriangleAlert />
+          <AlertTitle>Bot havolasi sozlanmagan</AlertTitle>
+          <AlertDescription>
+            Backend’da <code>TELEGRAM_BOT_USERNAME</code> ko‘rsatilmagan — botga
+            o‘tish havolasi mavjud emas.
+          </AlertDescription>
         </Alert>
       )}
 
       <LoginSteps status={session.status} />
 
       {isPendingApproval ? (
-        <Alert tone="info" title="Ariza ko‘rib chiqilmoqda">
-          {session.message ??
-            'Administrator hisobingizni tasdiqlagach kirishingiz mumkin bo‘ladi.'}
+        <Alert variant="info">
+          <Info />
+          <AlertTitle>Ariza ko‘rib chiqilmoqda</AlertTitle>
+          <AlertDescription>
+            {session.message ??
+              'Administrator hisobingizni tasdiqlagach kirishingiz mumkin bo‘ladi.'}
+          </AlertDescription>
         </Alert>
       ) : null}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <label
-            htmlFor="otp-code"
-            className="block text-sm font-medium text-slate-700"
-          >
-            Bir martalik kod
-          </label>
+        <Field
+          label="Bir martalik kod"
+          htmlFor="otp-code"
+          hint={
+            canEnterCode
+              ? (session.message ?? 'Botga yuborilgan kodni kiriting')
+              : (session.message ??
+                'Kod bot telefon raqamingizni olgandan keyin keladi')
+          }
+        >
           <OtpCodeInput
             id="otp-code"
             value={code}
@@ -180,30 +208,29 @@ export function OtpLoginForm() {
               if (next.length === OTP_CODE_LENGTH) void submit(next);
             }}
           />
-          <p className="text-[13px] text-slate-500">
-            {canEnterCode
-              ? (session.message ?? 'Botga yuborilgan kodni kiriting')
-              : (session.message ??
-                'Kod bot telefon raqamingizni olgandan keyin keladi')}
-          </p>
-        </div>
+        </Field>
 
-        {error ? <Alert tone="error">{error}</Alert> : null}
+        {error ? (
+          <Alert variant="destructive">
+            <OctagonX />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        ) : null}
 
         <Button
           type="submit"
           size="lg"
-          fullWidth
+          className="w-full"
           loading={isVerifying}
           disabled={!canEnterCode}
-          icon={<KeyRound className="size-4" />}
         >
+          {isVerifying ? null : <KeyRound />}
           Kirish
         </Button>
       </form>
 
       {session.secondsLeft !== null ? (
-        <p className="text-center text-[12.5px] text-slate-400">
+        <p className="text-center text-xs text-muted-foreground">
           Havola amal qilish muddati:{' '}
           <span className="tabular-nums">
             {String(Math.floor(session.secondsLeft / 60)).padStart(2, '0')}:
@@ -218,14 +245,14 @@ export function OtpLoginForm() {
 function PreparingSkeleton() {
   return (
     <div className="space-y-5">
-      <Skeleton className="h-12 w-full rounded-xl" />
+      <Skeleton className="h-12 w-full rounded-lg" />
       <div className="space-y-2.5">
         <Skeleton className="h-4 w-52" />
         <Skeleton className="h-4 w-44" />
         <Skeleton className="h-4 w-48" />
       </div>
-      <Skeleton className="h-14 w-full rounded-xl" />
-      <Skeleton className="h-12 w-full rounded-xl" />
+      <Skeleton className="h-14 w-full rounded-lg" />
+      <Skeleton className="h-12 w-full rounded-lg" />
     </div>
   );
 }

@@ -5,12 +5,19 @@ import {
   Layers,
   Loader2,
   Lock,
+  TriangleAlert,
   XCircle,
 } from 'lucide-react';
 
 import { useSession } from '@/entities/session';
 import { USER_STATUS, displayName } from '@/entities/user';
-import { Alert, Card, EmptyState } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Card,
+  EmptyState,
+} from '@/shared/ui';
 import { useDashboardData } from '../model/use-dashboard-data';
 import { AccessSummary } from './AccessSummary';
 import { RecentGenerations } from './RecentGenerations';
@@ -23,17 +30,21 @@ export function DashboardPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+        <h2 className="text-lg font-semibold tracking-tight">
           Salom{user ? `, ${displayName(user)}` : ''} 👋
         </h2>
-        <p className="mt-0.5 text-[13.5px] text-slate-500">
+        <p className="mt-0.5 text-sm text-muted-foreground">
           Mahsulot kartochkalari va generatsiya holati shu yerda.
         </p>
       </div>
 
       {user?.status === USER_STATUS.PENDING ? (
-        <Alert tone="warning" title="Hisobingiz hali tasdiqlanmagan">
-          Administrator hisobingizni tasdiqlagach, barcha bo‘limlar ochiladi.
+        <Alert variant="warning">
+          <TriangleAlert />
+          <AlertTitle>Hisobingiz hali tasdiqlanmagan</AlertTitle>
+          <AlertDescription>
+            Administrator hisobingizni tasdiqlagach, barcha bo‘limlar ochiladi.
+          </AlertDescription>
         </Alert>
       ) : null}
 
@@ -88,7 +99,7 @@ export function DashboardPage() {
         <div className="grid gap-5 lg:grid-cols-3">
           <Card className="lg:col-span-2">
             <EmptyState
-              icon={<Lock className="size-5" />}
+              icon={<Lock />}
               title="Generatsiya bo‘limi yopiq"
               description="Bu ma’lumotlarni ko‘rish uchun “Generatsiya qilish” ruxsati kerak. Administratorga murojaat qiling."
             />

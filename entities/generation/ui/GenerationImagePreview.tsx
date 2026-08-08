@@ -42,9 +42,9 @@ export function GenerationImagePreview({
     return (
       <div
         style={style}
-        className={cn('grid w-full place-items-center bg-slate-100', className)}
+        className={cn('grid w-full place-items-center bg-muted', className)}
       >
-        <span className="text-[12px] font-medium text-slate-400">Navbatda</span>
+        <span className="text-xs font-medium text-muted-foreground">Navbatda</span>
       </div>
     );
   }
@@ -54,11 +54,11 @@ export function GenerationImagePreview({
       <div
         style={style}
         className={cn(
-          'grid w-full place-items-center bg-linear-to-br from-slate-100 to-slate-200',
+          'grid w-full place-items-center bg-linear-to-br from-muted to-muted/60',
           className,
         )}
       >
-        <Loader2 className="size-5 animate-spin text-slate-400" />
+        <Loader2 className="size-5 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -68,12 +68,12 @@ export function GenerationImagePreview({
       <div
         style={style}
         className={cn(
-          'grid w-full place-items-center gap-1.5 bg-slate-100 px-4 text-center',
+          'grid w-full place-items-center gap-1.5 bg-muted px-4 text-center',
           className,
         )}
       >
-        <ImageOff className="size-5 text-slate-400" />
-        <span className="text-[12px] text-slate-500">
+        <ImageOff className="size-5 text-muted-foreground" />
+        <span className="text-xs text-muted-foreground">
           {image.errorMessage ?? 'Rasm ko‘rsatilmadi'}
         </span>
       </div>
@@ -104,7 +104,7 @@ export function GenerationImagePreview({
             setFailed(true);
           });
       }}
-      className={cn('w-full bg-slate-100 object-cover', className)}
+      className={cn('w-full bg-muted object-cover', className)}
     />
   );
 }

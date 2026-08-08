@@ -1,10 +1,26 @@
 'use client';
 
-import { Calculator, Info, RotateCcw } from 'lucide-react';
+import { Calculator, Info, OctagonX, RotateCcw, TriangleAlert } from 'lucide-react';
 
 import { cn } from '@/shared/lib/cn';
 import { formatNumber } from '@/shared/lib/format';
-import { Alert, Button, Card, CardHeader, Field, Input } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Button,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Field,
+  Input,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from '@/shared/ui';
 import {
   useCalculatorForm,
   type CalculatorField,
@@ -93,55 +109,38 @@ export function PriceCalculator() {
   const moneyFields = [primary, ...SHARED_MONEY_FIELDS];
 
   return (
-    <Card>
-      <CardHeader
-        title={
-          <span className="flex items-center gap-2">
-            <Calculator className="size-4 text-blue-600" />
-            Tezkor kalkulyator
-          </span>
-        }
-        description={
-          MODE_TABS.find((tab) => tab.value === form.mode)?.hint
-        }
-        action={
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<RotateCcw className="size-3.5" />}
-            onClick={reset}
-          >
+    <Card className="gap-0 py-0">
+      <CardHeader className="border-b px-5 py-4">
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Calculator className="size-4 text-primary" />
+          Tezkor kalkulyator
+        </CardTitle>
+        <CardDescription className="text-sm">
+          {MODE_TABS.find((tab) => tab.value === form.mode)?.hint}
+        </CardDescription>
+        <CardAction>
+          <Button variant="ghost" size="sm" onClick={reset}>
+            <RotateCcw />
             Tozalash
           </Button>
-        }
-      />
+        </CardAction>
+      </CardHeader>
 
-      <div className="space-y-5 p-5">
-        <div
-          role="tablist"
-          aria-label="Hisob yo‘nalishi"
-          className="flex gap-1 rounded-xl bg-slate-100 p-1"
+      <CardContent className="space-y-5 p-5">
+        <Tabs
+          value={form.mode}
+          onValueChange={(value) => {
+            setMode(value as CalculatorMode);
+          }}
         >
-          {MODE_TABS.map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              role="tab"
-              aria-selected={form.mode === tab.value}
-              onClick={() => {
-                setMode(tab.value);
-              }}
-              className={cn(
-                'flex-1 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
-                form.mode === tab.value
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700',
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+          <TabsList aria-label="Hisob yo‘nalishi" className="w-full">
+            {MODE_TABS.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value} className="flex-1">
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {moneyFields.map(({ key, label }) => (
@@ -159,7 +158,7 @@ export function PriceCalculator() {
                   }}
                   className="pr-12"
                 />
-                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-slate-400">
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">
                   so‘m
                 </span>
               </div>
@@ -183,7 +182,7 @@ export function PriceCalculator() {
                   }}
                   className="pr-8"
                 />
-                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-slate-400">
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">
                   %
                 </span>
               </div>
@@ -192,9 +191,13 @@ export function PriceCalculator() {
         </div>
 
         {percentsBroken ? (
-          <Alert tone="error" title="Ushlanmalar 100% dan oshdi">
-            Jami {totalPercent.toFixed(1)}% — bunday holatda hisob ma’noga ega
-            emas. Komissiya yoki boshqa foizlarni kamaytiring.
+          <Alert variant="destructive">
+            <OctagonX />
+            <AlertTitle>Ushlanmalar 100% dan oshdi</AlertTitle>
+            <AlertDescription>
+              Jami {totalPercent.toFixed(1)}% — bunday holatda hisob ma’noga ega
+              emas. Komissiya yoki boshqa foizlarni kamaytiring.
+            </AlertDescription>
           </Alert>
         ) : null}
 
@@ -266,26 +269,30 @@ export function PriceCalculator() {
               </div>
             </div>
           ) : (
-            <Alert tone="warning" title="Bu narxda maqsadga erishib bo‘lmaydi">
-              Ushlanmalar, upakovka, logistika va foydadan keyin tannarxga joy
-              qolmaydi ({formatNumber(costResult.maxCost)} so‘m). Sotuv narxini
-              oshiring yoki maqsad foydani kamaytiring.
+            <Alert variant="warning">
+              <TriangleAlert />
+              <AlertTitle>Bu narxda maqsadga erishib bo‘lmaydi</AlertTitle>
+              <AlertDescription>
+                Ushlanmalar, upakovka, logistika va foydadan keyin tannarxga joy
+                qolmaydi ({formatNumber(costResult.maxCost)} so‘m). Sotuv
+                narxini oshiring yoki maqsad foydani kamaytiring.
+              </AlertDescription>
             </Alert>
           )
         ) : null}
 
         {!hasPrimary && !percentsBroken ? (
-          <div className="rounded-xl bg-slate-50 px-4 py-6 text-center text-[13px] text-slate-500 ring-1 ring-slate-200 ring-inset">
+          <div className="rounded-lg border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground">
             Hisoblash uchun {primary.label.toLowerCase()}ni kiriting
           </div>
         ) : null}
 
-        <p className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-400">
+        <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
           <Info className="mt-px size-3.5 shrink-0" />
           Bu — taxminiy hisob va hech qayerga saqlanmaydi. Uzum’ga chop
           etiladigan yakuniy narx backend tomonidan tasdiqlanadi.
         </p>
-      </div>
+      </CardContent>
     </Card>
   );
 }
@@ -300,12 +307,12 @@ function Headline({
   value: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blue-50 px-4 py-3.5 ring-1 ring-blue-100 ring-inset">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/25 bg-primary/10 px-4 py-3.5">
       <div>
-        <p className="text-[13px] font-medium text-blue-900">{label}</p>
-        <p className="text-[12px] text-blue-700/70">{hint}</p>
+        <p className="text-sm font-medium">{label}</p>
+        <p className="text-xs text-muted-foreground">{hint}</p>
       </div>
-      <p className="text-xl font-semibold text-blue-900 tabular-nums">{value}</p>
+      <p className="text-xl font-semibold tabular-nums">{value}</p>
     </div>
   );
 }
@@ -326,27 +333,29 @@ function Metric({
   return (
     <div
       className={cn(
-        'rounded-xl px-3 py-2.5',
-        isSuccess ? 'bg-emerald-50' : 'bg-slate-50',
+        'rounded-lg px-3 py-2.5',
+        isSuccess ? 'bg-success/12' : 'bg-muted',
       )}
     >
       <p
         className={cn(
-          'text-[12px]',
-          isSuccess ? 'text-emerald-600' : 'text-slate-400',
+          'text-xs',
+          isSuccess ? 'text-success' : 'text-muted-foreground',
         )}
       >
         {label}
       </p>
       <p
         className={cn(
-          'mt-0.5 text-[13px] font-semibold tabular-nums',
-          isSuccess ? 'text-emerald-800' : 'text-slate-800',
+          'mt-0.5 text-sm font-semibold tabular-nums',
+          isSuccess && 'text-success',
         )}
       >
         {value}
         {hint ? (
-          <span className="ml-1 font-normal text-slate-400">({hint})</span>
+          <span className="ml-1 font-normal text-muted-foreground">
+            ({hint})
+          </span>
         ) : null}
       </p>
     </div>

@@ -3,8 +3,15 @@
 import Link from 'next/link';
 
 import { cn } from '@/shared/lib/cn';
+import { Badge } from '@/shared/ui';
 import type { NavItem } from '../model/nav-items';
 
+/**
+ * Yon panel havolasi.
+ *
+ * Faol holat dizaynda chap chiziq bilan emas — `elevated` fon + kuchli
+ * chegara va ikonkaning `iconAccent` rangi bilan ko'rsatiladi.
+ */
 export function SidebarNavItem({
   item,
   active,
@@ -25,21 +32,18 @@ export function SidebarNavItem({
       aria-current={active ? 'page' : undefined}
       title={collapsed ? item.label : undefined}
       className={cn(
-        'group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition-colors',
+        'flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-sm font-semibold transition-colors',
         collapsed && 'justify-center px-0',
         active
-          ? 'bg-blue-50 text-blue-700'
-          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+          ? 'border-border-strong bg-elevated text-foreground'
+          : 'text-muted-foreground hover:bg-elevated/60 hover:text-foreground',
       )}
     >
-      {active ? (
-        <span className="absolute top-1/2 left-0 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-blue-600" />
-      ) : null}
-
       <Icon
+        strokeWidth={1.7}
         className={cn(
           'size-[18px] shrink-0',
-          active ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600',
+          active ? 'text-icon-accent' : 'text-muted-foreground/70',
         )}
       />
 
@@ -47,9 +51,9 @@ export function SidebarNavItem({
         <>
           <span className="truncate">{item.label}</span>
           {item.soon ? (
-            <span className="ml-auto shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-400 uppercase">
+            <Badge variant="muted" className="ml-auto px-2 text-2xs">
               tez orada
-            </span>
+            </Badge>
           ) : null}
         </>
       )}

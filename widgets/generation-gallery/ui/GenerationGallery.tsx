@@ -21,7 +21,7 @@ export function GenerationGallery({
   if (groups.length === 0) {
     return (
       <EmptyState
-        icon={<ImageOff className="size-5" />}
+        icon={<ImageOff />}
         title="Variantlar yo‘q"
         description="Bu so‘rov uchun hali birorta rasm yaratilmagan."
       />

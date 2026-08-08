@@ -1,11 +1,11 @@
 'use client';
 
-import { CheckCircle2, Star } from 'lucide-react';
+import { CheckCircle2, OctagonX, Star } from 'lucide-react';
 import { useState } from 'react';
 
 import { useSelectGenerationImageMutation } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
-import { Alert, Button } from '@/shared/ui';
+import { Alert, AlertDescription, Badge, Button } from '@/shared/ui';
 
 /**
  * Yakuniy variantni belgilash.
@@ -40,10 +40,10 @@ export function SelectImageButton({
 
   if (isSelected) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[13px] font-medium text-emerald-700 ring-1 ring-emerald-200 ring-inset">
-        <CheckCircle2 className="size-3.5" />
+      <Badge variant="success" className="h-8 gap-1.5 rounded-md px-2.5 text-sm">
+        <CheckCircle2 />
         Tanlangan
-      </span>
+      </Badge>
     );
   }
 
@@ -53,13 +53,18 @@ export function SelectImageButton({
         size="sm"
         disabled={disabled}
         loading={isLoading}
-        icon={<Star className="size-3.5" />}
         onClick={() => void run()}
       >
+        {isLoading ? null : <Star />}
         Asosiy qilib tanlash
       </Button>
 
-      {error ? <Alert tone="error">{error}</Alert> : null}
+      {error ? (
+        <Alert variant="destructive">
+          <OctagonX />
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      ) : null}
     </div>
   );
 }

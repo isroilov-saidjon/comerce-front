@@ -1,11 +1,11 @@
 'use client';
 
-import { RotateCw } from 'lucide-react';
+import { OctagonX, RotateCw } from 'lucide-react';
 import { useState } from 'react';
 
 import { useRetryGenerationRequestMutation } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
-import { Alert, Button } from '@/shared/ui';
+import { Alert, AlertDescription, Button } from '@/shared/ui';
 
 /**
  * Xato tugagan variantlarni qayta navbatga qo'yish.
@@ -36,16 +36,21 @@ export function RetryGenerationButton({
   return (
     <div className="space-y-2">
       <Button
-        variant="secondary"
+        variant="outline"
         size="sm"
         loading={isLoading}
-        icon={<RotateCw className="size-3.5" />}
         onClick={() => void run()}
       >
+        {isLoading ? null : <RotateCw />}
         Xatolarni qayta urinish ({failedCount})
       </Button>
 
-      {error ? <Alert tone="error">{error}</Alert> : null}
+      {error ? (
+        <Alert variant="destructive">
+          <OctagonX />
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      ) : null}
     </div>
   );
 }

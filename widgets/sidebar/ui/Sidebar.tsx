@@ -7,7 +7,7 @@ import { useSession } from '@/entities/session';
 import { displayName } from '@/entities/user';
 import { LogoutButton } from '@/features/auth-logout';
 import { cn } from '@/shared/lib/cn';
-import { Avatar } from '@/shared/ui';
+import { BrandMark, Button, Separator, UserAvatar } from '@/shared/ui';
 import { useVisibleNav } from '../model/use-visible-nav';
 import { SidebarNavItem } from './SidebarNavItem';
 
@@ -31,46 +31,38 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'flex h-full flex-col border-r border-slate-200 bg-white',
-        collapsed ? 'w-[68px]' : 'w-64',
+        'flex h-full flex-col gap-1 border-r border-sidebar-border bg-sidebar px-4 py-6 text-sidebar-foreground',
+        collapsed ? 'w-[72px] px-3' : 'w-60',
       )}
     >
       <div
         className={cn(
-          'flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-100 px-4',
+          'flex items-center px-2 pb-6',
           collapsed && 'justify-center px-0',
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-blue-700 text-sm font-bold text-white">
-          C
-        </span>
-        {collapsed ? null : (
-          <span className="text-[15px] font-semibold tracking-tight text-slate-900">
-            CoMerce
-          </span>
-        )}
+        <BrandMark size="sm" showName={!collapsed} />
         {onToggleCollapsed && !collapsed ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={onToggleCollapsed}
             aria-label="Panelni yig‘ish"
-            className="ml-auto hidden rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 lg:block"
+            className="ml-auto hidden text-muted-foreground lg:inline-flex"
           >
-            <PanelLeftClose className="size-[18px]" />
-          </button>
+            <PanelLeftClose />
+          </Button>
         ) : null}
       </div>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto">
         {groups.map((group, index) => (
-          <div key={group.title ?? `group-${index}`} className="space-y-1">
+          <div key={group.title ?? `group-${index}`} className="flex flex-col gap-1">
+            {index > 0 ? <Separator className="my-3" /> : null}
             {group.title && !collapsed ? (
-              <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="px-3 pb-1 text-2xs font-bold tracking-wider text-muted-foreground/70 uppercase">
                 {group.title}
               </p>
-            ) : null}
-            {group.title && collapsed ? (
-              <div className="mx-auto my-3 h-px w-6 bg-slate-200" />
             ) : null}
             {group.items.map((item) => (
               <SidebarNavItem
@@ -86,43 +78,40 @@ export function Sidebar({
       </nav>
 
       {onToggleCollapsed && collapsed ? (
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon-sm"
           onClick={onToggleCollapsed}
           aria-label="Panelni ochish"
-          className="mx-auto mb-2 hidden rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 lg:block"
+          className="mx-auto mb-1 hidden text-muted-foreground lg:inline-flex"
         >
-          <PanelLeftOpen className="size-[18px]" />
-        </button>
+          <PanelLeftOpen />
+        </Button>
       ) : null}
 
       <div
         className={cn(
-          'shrink-0 border-t border-slate-100 p-3',
-          collapsed && 'flex flex-col items-center gap-1',
+          'mt-2 flex shrink-0 items-center gap-2.5 rounded-lg p-2',
+          collapsed && 'flex-col gap-1 p-0',
         )}
       >
-        {collapsed ? (
-          <>
-            <Avatar name={user ? displayName(user) : null} className="size-8" />
-            <LogoutButton showLabel={false} />
-          </>
-        ) : (
-          <div className="flex items-center gap-2.5">
-            <Avatar name={user ? displayName(user) : null} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium text-slate-900">
-                {user ? displayName(user) : '—'}
-              </p>
-              <p className="truncate text-[12px] text-slate-500">
-                {user?.telegramUsername
-                  ? `@${user.telegramUsername}`
-                  : (user?.telegramId ?? '')}
-              </p>
-            </div>
-            <LogoutButton showLabel={false} />
+        <UserAvatar
+          name={user ? displayName(user) : null}
+          size="default"
+        />
+        {collapsed ? null : (
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold">
+              {user ? displayName(user) : '—'}
+            </p>
+            <p className="truncate text-2xs text-muted-foreground/70">
+              {user?.telegramUsername
+                ? `@${user.telegramUsername}`
+                : (user?.telegramId ?? '')}
+            </p>
           </div>
         )}
+        <LogoutButton showLabel={false} />
       </div>
     </aside>
   );

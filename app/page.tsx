@@ -1,8 +1,6 @@
-import { redirect } from 'next/navigation';
+import { LandingPage } from '@/views/landing';
 
-import { ROUTES } from '@/shared/config/routes';
-
-/** Ildiz — boshqaruv paneliga; login kerak bo'lsa `AuthGuard` yo'naltiradi. */
+/** Ildiz — guest bosh sahifasi (login talab qilinmaydi). */
 export default function RootPage() {
-  redirect(ROUTES.dashboard);
+  return <LandingPage />;
 }

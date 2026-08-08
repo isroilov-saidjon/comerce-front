@@ -21,8 +21,8 @@ export default function Page() {
 
 function FullScreenSpinner() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-slate-50">
-      <Spinner className="size-6 text-slate-400" />
+    <div className="flex min-h-dvh items-center justify-center bg-background">
+      <Spinner className="size-6 text-muted-foreground" />
     </div>
   );
 }

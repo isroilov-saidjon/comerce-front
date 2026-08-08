@@ -38,6 +38,45 @@ shared/               # qayta ishlatiladigan baza
   config/  lib/  ui/
 ```
 
+### UI qatlami — shadcn/ui
+
+`shared/ui`da **kichik harfli** fayllar (`button.tsx`, `dialog.tsx`, ...) — shadcn/ui
+registry komponentlari. Ular `bunx shadcn@latest add <nom>` bilan qo'shiladi va
+`components.json` alias'lari orqali shu papkaga tushadi. Qo'lda tahrir qilinsa,
+faylda nima o'zgargani izoh bilan belgilanadi (masalan `button.tsx`dagi `loading`
+propi, `alert`/`badge`dagi qo'shimcha variantlar).
+
+Qolgan fayllar — shu primitivlar ustidagi loyiha kompozitlari (`Field`, `Modal`,
+`EmptyState`, `UserAvatar`). Hammasi `shared/ui/index.ts` orqali eksport qilinadi.
+
+Ranglar **faqat semantik token'lar** orqali ishlatiladi (`bg-background`,
+`text-muted-foreground`, `bg-primary`, `border-destructive`, `text-success` va h.k.).
+Token'lar `app/globals.css`da light/dark uchun aniqlangan — komponentlarda
+`slate-500`, `blue-600` kabi to'g'ridan-to'g'ri palitra klasslari yozilmaydi,
+aks holda dark mode buziladi.
+
+### Dizayn manbasi
+
+Vizual til Claude Design'dagi **"Comerce UI-UX"** faylidan olingan
+(`claude.ai/design/p/167fa31d-9366-477e-b30e-035db827af82`). Undan kelgan
+qo'shimcha token'lar shadcn to'plamining ustiga qo'shilgan:
+
+| Token | Vazifasi |
+|---|---|
+| `surface-2` | Dashboard va yon panel yuzasi |
+| `elevated` | Kartalar va ko'tarilgan yuzalar (`Card` sukut foni) |
+| `chip` | Chip/nishon foni |
+| `border-strong` | Kartalar va inputlarning kuchli chegarasi |
+| `border-accent` | Ajratilgan (featured) blok chegarasi |
+| `icon-accent` | Ikonka va urg'u matni |
+| `brand-accent` | Gradient juftligi (`bg-brand`) |
+| `num-muted` | Yirik tartib raqamlari |
+| `text-soft`, `on-accent` | Yumshoq matn va gradient ustidagi matn |
+
+Shriftlar: **Sora** (`font-display` — `h1..h3`, kartalar sarlavhasi, raqamlar) va
+**Manrope** (`font-sans` — asosiy matn). Asosiy CTA — `bg-brand` gradienti
+(`Button` sukut varianti); tekis to'ldirish kerak bo'lsa `variant="solid"`.
+
 Import yo'nalishi faqat pastga: `app → views → widgets → features → entities → shared`.
 Yagona ataylab qilingan istisno — `shared/store/root-store.ts` (kompozitsiya ildizi,
 slice'larni yig'adi); sababi faylning o'zida izohlangan.

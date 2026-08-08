@@ -8,7 +8,14 @@ import {
   WILDCARD_PERMISSION,
   type PermissionCode,
 } from '@/entities/user';
-import { Badge, Card, CardHeader } from '@/shared/ui';
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/shared/ui';
 
 /**
  * Foydalanuvchining amaldagi ruxsatlari.
@@ -26,36 +33,38 @@ export function AccessSummary() {
   );
 
   return (
-    <Card>
-      <CardHeader
-        title="Sizning ruxsatlaringiz"
-        description="Backend har so‘rovda shu ro‘yxatni qaytadan tekshiradi"
-      />
+    <Card className="gap-0 py-0">
+      <CardHeader className="border-b px-5 py-4">
+        <CardTitle className="text-base">Sizning ruxsatlaringiz</CardTitle>
+        <CardDescription className="text-sm">
+          Backend har so‘rovda shu ro‘yxatni qaytadan tekshiradi
+        </CardDescription>
+      </CardHeader>
 
-      <div className="p-5">
+      <CardContent className="p-5">
         {isFounder ? (
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="size-4 shrink-0 text-blue-600" />
-            <p className="text-[13px] text-slate-600">
-              <span className="font-medium text-slate-900">To‘liq huquq</span> —
+            <ShieldCheck className="size-4 shrink-0 text-primary" />
+            <p className="text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">To‘liq huquq</span> —
               tizimdagi barcha amallar ochiq.
             </p>
           </div>
         ) : known.length === 0 ? (
-          <p className="text-[13px] text-slate-500">
+          <p className="text-sm text-muted-foreground">
             Hozircha hech qanday ruxsat berilmagan. Administrator ruxsat
             bergach, tegishli bo‘limlar yon panelda paydo bo‘ladi.
           </p>
         ) : (
           <div className="flex flex-wrap gap-1.5">
             {known.map((code) => (
-              <Badge key={code} tone="accent">
+              <Badge key={code} variant="accent">
                 {PERMISSION_LABELS[code]}
               </Badge>
             ))}
           </div>
         )}
-      </div>
+      </CardContent>
     </Card>
   );
 }

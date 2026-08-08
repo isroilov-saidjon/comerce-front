@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, OctagonX, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -8,7 +8,13 @@ import { useCreateGenerationRequestMutation } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
 import { ROUTES } from '@/shared/config/routes';
 import { cn } from '@/shared/lib/cn';
-import { Alert, Button, Card } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  Button,
+  Card,
+  CardContent,
+} from '@/shared/ui';
 import { collectFieldErrors } from '../model/schema';
 import {
   WIZARD_STEPS,
@@ -48,58 +54,62 @@ export function GenerationWizard() {
     <div className="mx-auto w-full max-w-3xl space-y-5">
       <StepIndicator current={wizard.stepIndex} />
 
-      <Card className="p-5 sm:p-6">
-        {wizard.step?.key === 'product' ? (
-          <StepProduct
-            state={wizard.state}
-            errors={wizard.errors}
-            onFileSelect={wizard.setFile}
-            onChange={wizard.patch}
-          />
-        ) : null}
+      <Card className="py-5 sm:py-6">
+        <CardContent className="px-5 sm:px-6">
+          {wizard.step?.key === 'product' ? (
+            <StepProduct
+              state={wizard.state}
+              errors={wizard.errors}
+              onFileSelect={wizard.setFile}
+              onChange={wizard.patch}
+            />
+          ) : null}
 
-        {wizard.step?.key === 'style' ? (
-          <StepStyle
-            state={wizard.state}
-            errors={wizard.errors}
-            onCategorySelect={wizard.setCategory}
-            onChange={wizard.patch}
-          />
-        ) : null}
+          {wizard.step?.key === 'style' ? (
+            <StepStyle
+              state={wizard.state}
+              errors={wizard.errors}
+              onCategorySelect={wizard.setCategory}
+              onChange={wizard.patch}
+            />
+          ) : null}
 
-        {wizard.step?.key === 'settings' ? (
-          <StepSettings
-            state={wizard.state}
-            errors={wizard.errors}
-            onChange={wizard.patch}
-          />
-        ) : null}
+          {wizard.step?.key === 'settings' ? (
+            <StepSettings
+              state={wizard.state}
+              errors={wizard.errors}
+              onChange={wizard.patch}
+            />
+          ) : null}
+        </CardContent>
       </Card>
 
-      {submitError ? <Alert tone="error">{submitError}</Alert> : null}
+      {submitError ? (
+        <Alert variant="destructive">
+          <OctagonX />
+          <AlertDescription>{submitError}</AlertDescription>
+        </Alert>
+      ) : null}
 
       <div className="flex items-center justify-between gap-3">
         <Button
           variant="ghost"
           onClick={wizard.goBack}
           disabled={wizard.isFirstStep || isLoading}
-          icon={<ArrowLeft className="size-4" />}
         >
+          <ArrowLeft />
           Orqaga
         </Button>
 
         {wizard.isLastStep ? (
-          <Button
-            onClick={() => void handleSubmit()}
-            loading={isLoading}
-            icon={<Sparkles className="size-4" />}
-          >
+          <Button onClick={() => void handleSubmit()} loading={isLoading}>
+            {isLoading ? null : <Sparkles />}
             Generatsiyani boshlash
           </Button>
         ) : (
           <Button onClick={wizard.goNext}>
             Keyingisi
-            <ArrowRight className="size-4" />
+            <ArrowRight />
           </Button>
         )}
       </div>
@@ -107,45 +117,49 @@ export function GenerationWizard() {
   );
 }
 
+/**
+ * Gorizontal stepper — dizaynda doira + yonida sarlavha, orasida chiziq.
+ * Faol qadam gradient doira oladi, o'tilganlar belgi (✓) bilan.
+ */
 function StepIndicator({ current }: { current: number }) {
   return (
-    <ol className="flex items-center gap-2">
+    <ol className="flex items-center">
       {WIZARD_STEPS.map((step, index) => {
         const done = index < current;
         const active = index === current;
 
         return (
-          <li key={step.key} className="flex min-w-0 flex-1 items-center gap-2">
+          <li key={step.key} className="flex min-w-0 items-center">
             <span
               className={cn(
-                'flex size-7 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold transition-colors',
-                done && 'bg-emerald-500 text-white',
-                active && 'bg-blue-600 text-white',
-                !done && !active && 'bg-slate-200 text-slate-500',
+                'flex items-center gap-2.5 text-sm font-bold transition-colors',
+                active ? 'text-foreground' : 'text-muted-foreground/70',
               )}
             >
-              {done ? <Check className="size-3.5" strokeWidth={3} /> : index + 1}
-            </span>
-
-            <span className="hidden min-w-0 sm:block">
               <span
                 className={cn(
-                  'block truncate text-[13px] font-medium',
-                  active ? 'text-slate-900' : 'text-slate-500',
+                  'flex size-6 shrink-0 items-center justify-center rounded-full border text-2xs transition-colors',
+                  active
+                    ? 'bg-brand border-transparent text-white'
+                    : 'border-border-strong bg-elevated',
                 )}
               >
-                {step.title}
+                {done ? (
+                  <Check className="size-3" strokeWidth={3} />
+                ) : (
+                  index + 1
+                )}
               </span>
-              <span className="block truncate text-[12px] text-slate-400">
-                {step.hint}
+              <span className="hidden truncate sm:inline" title={step.hint}>
+                {step.title}
               </span>
             </span>
 
             {index < WIZARD_STEPS.length - 1 ? (
               <span
                 className={cn(
-                  'ml-1 h-px flex-1 transition-colors',
-                  done ? 'bg-emerald-300' : 'bg-slate-200',
+                  'mx-2 h-px w-8 shrink-0 transition-colors sm:w-16',
+                  done ? 'bg-border-strong' : 'bg-border',
                 )}
               />
             ) : null}

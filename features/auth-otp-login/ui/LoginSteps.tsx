@@ -33,25 +33,27 @@ export function LoginSteps({ status }: { status: LoginSessionStatus }) {
           <li key={step} className="flex items-center gap-2.5">
             <span
               className={cn(
-                'flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors',
-                done && 'bg-emerald-500 text-white',
-                active && 'bg-blue-600 text-white',
-                !done && !active && 'bg-slate-200 text-slate-500',
+                'flex size-5.5 shrink-0 items-center justify-center rounded-full border text-2xs font-bold transition-colors',
+                done && 'border-transparent bg-success/15 text-success',
+                active && 'bg-brand border-transparent text-white',
+                !done &&
+                  !active &&
+                  'border-border-strong bg-elevated text-muted-foreground',
               )}
             >
               {done ? <Check className="size-3" strokeWidth={3} /> : index + 1}
             </span>
             <span
               className={cn(
-                'text-[13px] transition-colors',
-                active ? 'font-medium text-slate-900' : 'text-slate-500',
-                done && 'text-slate-400 line-through decoration-slate-300',
+                'text-sm transition-colors',
+                active ? 'font-semibold text-foreground' : 'text-muted-foreground',
+                done && 'text-muted-foreground/70 line-through',
               )}
             >
               {step}
             </span>
             {active ? (
-              <span className="ml-auto flex size-1.5 shrink-0 animate-pulse rounded-full bg-blue-500" />
+              <span className="ml-auto flex size-1.5 shrink-0 animate-pulse rounded-full bg-primary" />
             ) : null}
           </li>
         );

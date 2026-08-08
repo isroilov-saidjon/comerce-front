@@ -1,40 +1,260 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+/*
+  Dark mode — class asosida (`<html class="dark">`), next-themes boshqaradi.
+  `system` rejimi ham shu klass orqali qo'yiladi, shuning uchun alohida
+  `prefers-color-scheme` bloki kerak emas.
+*/
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Palitra — "Comerce UI/UX" dizayn faylidagi token jadvalidan olingan
+  (siyoh-binafsha, dark-first). Dizaynning o'z nomlari shadcn token'lariga
+  quyidagicha moslashtirilgan:
+
+    bg           → background        surface   → card
+    surface2     → sidebar           elevated  → muted / accent / popover
+    border       → border            borderStrong → input / border-strong
+    chipBg       → secondary / chip  text      → foreground
+    muted        → muted-foreground  mutedDark → muted-foreground/70 (soft)
+
+  Dizayndagi `accent` — hover yuzasi emas, gradient juftligi
+  (`linear-gradient(135deg, primary, accent)`), shuning uchun u shadcn'ning
+  hover `--accent`iga emas, alohida `--brand-accent`ga tushadi.
+*/
 :root {
-  --color-blue-50: #f3f3ff;
-  --color-blue-100: #e9e8ff;
-  --color-blue-200: #d6d5ff;
-  --color-blue-300: #b7b3ff;
-  --color-blue-400: #9287fe;
-  --color-blue-500: #6f57fb;
-  --color-blue-600: #5c34f3;
-  --color-blue-700: #4e22df;
-  --color-blue-800: #411cbb;
-  --color-blue-900: #371999;
-  --color-blue-950: #1f0d68;
+  --radius: 0.75rem;
+
+  --background: #fcfafd;
+  --foreground: #060508;
+
+  --card: #ffffff;
+  --card-foreground: #060508;
+
+  --popover: #f3ecfa;
+  --popover-foreground: #060508;
+
+  --primary: #813bcc;
+  --primary-foreground: #ffffff;
+
+  --secondary: #ece1f7;
+  --secondary-foreground: #060508;
+
+  /* shadcn semantikasi: hover/highlight yuzasi */
+  --accent: #f3ecfa;
+  --accent-foreground: #060508;
+
+  --muted: #f3ecfa;
+  --muted-foreground: #6b6572;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --success: #0f9d6e;
+  --warning: #b4790a;
+  --info: #0284c7;
+
+  --border: #e5dcf0;
+  --input: #d3bfe8;
+  --ring: #813bcc;
+
+  /* Dizaynga xos qo'shimcha token'lar */
+  --brand-accent: #9f4cf9;
+  --surface-2: #f6f1fb;
+  --elevated: #f3ecfa;
+  --chip: #ece1f7;
+  --border-strong: #d3bfe8;
+  --border-accent: #c9a3e8;
+  --icon-accent: #813bcc;
+  --num-muted: #d9cbe8;
+  --text-soft: #3a2350;
+  --on-accent: #4a2166;
+
+  --chart-1: #813bcc;
+  --chart-2: #9f4cf9;
+  --chart-3: #c9a3e8;
+  --chart-4: #5b21a6;
+  --chart-5: #d9cbe8;
+
+  --sidebar: #f6f1fb;
+  --sidebar-foreground: #060508;
+  --sidebar-primary: #813bcc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3ecfa;
+  --sidebar-accent-foreground: #060508;
+  --sidebar-border: #e5dcf0;
+  --sidebar-ring: #813bcc;
+}
+
+.dark {
+  --background: #030104;
+  --foreground: #f7f6f9;
+
+  --card: #0d0910;
+  --card-foreground: #f7f6f9;
+
+  --popover: #170f1e;
+  --popover-foreground: #f7f6f9;
+
+  --primary: #7832c3;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1c1420;
+  --secondary-foreground: #f7f6f9;
+
+  --accent: #170f1e;
+  --accent-foreground: #f7f6f9;
+
+  --muted: #170f1e;
+  --muted-foreground: #a89db3;
+
+  --destructive: #f87171;
+  --destructive-foreground: #1a0508;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --info: #38bdf8;
+
+  --border: #241531;
+  --input: #2e1c3d;
+  --ring: #7832c3;
+
+  --brand-accent: #5906b2;
+  --surface-2: #0a070d;
+  --elevated: #170f1e;
+  --chip: #1c1420;
+  --border-strong: #2e1c3d;
+  --border-accent: #4c2d6e;
+  --icon-accent: #c9a3f5;
+  --num-muted: #3d2b52;
+  --text-soft: #e6dcf0;
+  --on-accent: #e6d9f5;
+
+  --chart-1: #7832c3;
+  --chart-2: #9f4cf9;
+  --chart-3: #c9a3f5;
+  --chart-4: #5906b2;
+  --chart-5: #4c2d6e;
+
+  --sidebar: #0a070d;
+  --sidebar-foreground: #f7f6f9;
+  --sidebar-primary: #7832c3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #170f1e;
+  --sidebar-accent-foreground: #f7f6f9;
+  --sidebar-border: #241531;
+  --sidebar-ring: #7832c3;
 }
 
 @theme inline {
-  --color-blue-50: #f3f3ff;
-  --color-blue-100: #e9e8ff;
-  --color-blue-200: #d6d5ff;
-  --color-blue-300: #b7b3ff;
-  --color-blue-400: #9287fe;
-  --color-blue-500: #6f57fb;
-  --color-blue-600: #5c34f3;
-  --color-blue-700: #4e22df;
-  --color-blue-800: #411cbb;
-  --color-blue-900: #371999;
-  --color-blue-950: #1f0d68;
+  /* Manrope — matn, Sora — sarlavha va raqamlar (dizayn shunday) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-manrope), sans-serif;
+
+  /*
+    Shrift shkalasi Tailwind sukutidan ~1-1.5px kattaroq — dizayndagi
+    kichik matnlar ekranda juda mayda ko'rinardi. Komponentlarda `text-[13px]`
+    kabi qiymatlar ishlatilmaydi: o'lcham faqat shu yerdan boshqariladi.
+      2xs 12px · xs 13px · sm 14.5px · base 16px
+  */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.125rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.90625rem;
+  --text-sm--line-height: 1.375rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-accent: var(--brand-accent);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-chip: var(--chip);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
+  --color-icon-accent: var(--icon-accent);
+  --color-num-muted: var(--num-muted);
+  --color-text-soft: var(--text-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Dizayn radiuslari: tugma 9-10, karta 16, seksiya 24 */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-} */
 
-body {
-  font-family: Inter, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--brand-accent)
+  );
 }

@@ -1,44 +1,67 @@
 'use client';
 
-import { Menu } from 'lucide-react';
+import { Bell, Menu } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { ThemeToggle } from '@/features/theme-toggle';
+import { Button } from '@/shared/ui';
+
+/**
+ * Tepa panel — dizaynda 72px balandlik, chapda sahifa nomi (Sora),
+ * o'ngda bildirishnoma va mavzu tugmalari.
+ */
 export function Topbar({
   title,
-  description,
+  breadcrumb,
   actions,
   onOpenSidebar,
 }: {
   title: string;
-  description?: string;
+  /** Nom oldidagi ota-bo'lim (dizaynda "Mahsulotlar / …" ko'rinishi). */
+  breadcrumb?: ReactNode;
   actions?: ReactNode;
   onOpenSidebar: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-sm sm:px-6">
-      <button
-        type="button"
+    <header className="sticky top-0 z-20 flex h-18 shrink-0 items-center gap-3 border-b border-border bg-surface-2/85 px-4 backdrop-blur-sm sm:px-8">
+      <Button
+        variant="ghost"
+        size="icon-sm"
         onClick={onOpenSidebar}
         aria-label="Menyuni ochish"
-        className="-ml-1 rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 lg:hidden"
+        className="-ml-1 lg:hidden"
       >
-        <Menu className="size-5" />
-      </button>
+        <Menu />
+      </Button>
 
-      <div className="min-w-0 flex-1 py-3">
-        <h1 className="truncate text-[17px] leading-tight font-semibold tracking-tight text-slate-900">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        {breadcrumb ? (
+          <>
+            <span className="hidden truncate text-sm text-muted-foreground/70 sm:inline">
+              {breadcrumb}
+            </span>
+            <span aria-hidden className="hidden text-num-muted sm:inline">
+              /
+            </span>
+          </>
+        ) : null}
+        <h1 className="truncate font-display text-lg font-bold tracking-tight">
           {title}
         </h1>
-        {description ? (
-          <p className="mt-0.5 truncate text-[13px] text-slate-500">
-            {description}
-          </p>
-        ) : null}
       </div>
 
-      {actions ? (
-        <div className="flex shrink-0 items-center gap-2">{actions}</div>
-      ) : null}
+      <div className="flex shrink-0 items-center gap-2.5">
+        {actions}
+        <Button
+          variant="outline"
+          size="icon-sm"
+          aria-label="Bildirishnomalar"
+          className="relative border-border bg-elevated text-muted-foreground"
+        >
+          <Bell strokeWidth={1.7} />
+        </Button>
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

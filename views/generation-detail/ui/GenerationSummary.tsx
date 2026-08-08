@@ -8,7 +8,7 @@ import {
   type GenerationRequestDetail,
 } from '@/entities/generation';
 import { formatDateTime } from '@/shared/lib/format';
-import { Card, CardHeader } from '@/shared/ui';
+import { Card, CardHeader, CardTitle } from '@/shared/ui';
 
 function labelOf<T extends string>(
   options: readonly { value: T; label: string }[],
@@ -46,31 +46,31 @@ export function GenerationSummary({
   ];
 
   return (
-    <Card>
-      <CardHeader title="So‘rov tafsilotlari" />
+    <Card className="h-fit gap-0 overflow-hidden py-0">
+      <CardHeader className="border-b px-5 py-4">
+        <CardTitle className="text-base">So‘rov tafsilotlari</CardTitle>
+      </CardHeader>
 
-      <dl className="divide-y divide-slate-100">
+      <dl className="divide-y">
         {rows.map((row) => (
           <div
             key={row.label}
             className="flex items-baseline justify-between gap-4 px-5 py-2.5"
           >
-            <dt className="text-[13px] text-slate-500">{row.label}</dt>
-            <dd className="text-right text-[13px] font-medium text-slate-900">
-              {row.value}
-            </dd>
+            <dt className="text-sm text-muted-foreground">{row.label}</dt>
+            <dd className="text-right text-sm font-medium">{row.value}</dd>
           </div>
         ))}
       </dl>
 
       {settings.description || settings.ctaText ? (
-        <div className="space-y-3 border-t border-slate-100 px-5 py-4">
+        <div className="space-y-3 border-t px-5 py-4">
           {settings.description ? (
             <div>
-              <p className="text-[12px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Tavsif
               </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-slate-700">
+              <p className="mt-1 text-sm leading-relaxed">
                 {settings.description}
               </p>
             </div>
@@ -78,12 +78,10 @@ export function GenerationSummary({
 
           {settings.ctaText ? (
             <div>
-              <p className="text-[12px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 CTA matni
               </p>
-              <p className="mt-1 text-[13px] text-slate-700">
-                {settings.ctaText}
-              </p>
+              <p className="mt-1 text-sm">{settings.ctaText}</p>
             </div>
           ) : null}
         </div>

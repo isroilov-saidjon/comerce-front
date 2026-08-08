@@ -44,7 +44,7 @@ export function StepProduct({
           rows={4}
           maxLength={DESCRIPTION_MAX}
           value={state.description}
-          invalid={Boolean(errors.description)}
+          aria-invalid={Boolean(errors.description)}
           placeholder="100% paxta, yozgi engil ko‘ylak, oq rang"
           onChange={(event) => {
             onChange({ description: event.target.value });

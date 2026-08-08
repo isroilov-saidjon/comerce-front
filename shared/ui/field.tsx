@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '@/shared/lib/cn';
+import { Label } from './label';
 
+/**
+ * Forma maydoni uchun o'ram: yorliq, ixtiyoriy hisoblagich, izoh yoki xato.
+ *
+ * Xato bo'lganda izoh o'rniga xato ko'rsatiladi — ikkalasi bir vaqtda emas.
+ */
 export function Field({
   label,
   htmlFor,
@@ -26,15 +32,16 @@ export function Field({
     <div className={cn('space-y-1.5', className)}>
       {label ? (
         <div className="flex items-baseline justify-between gap-3">
-          <label
-            htmlFor={htmlFor}
-            className="block text-sm font-medium text-slate-700"
-          >
+          <Label htmlFor={htmlFor}>
             {label}
-            {required ? <span className="ml-0.5 text-rose-500">*</span> : null}
-          </label>
+            {required ? (
+              <span aria-hidden className="text-destructive">
+                *
+              </span>
+            ) : null}
+          </Label>
           {counter ? (
-            <span className="text-[12px] text-slate-400 tabular-nums">
+            <span className="text-xs tabular-nums text-muted-foreground">
               {counter}
             </span>
           ) : null}
@@ -44,9 +51,9 @@ export function Field({
       {children}
 
       {error ? (
-        <p className="text-[13px] text-rose-600">{error}</p>
+        <p className="text-sm text-destructive">{error}</p>
       ) : hint ? (
-        <p className="text-[13px] text-slate-500">{hint}</p>
+        <p className="text-sm text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );

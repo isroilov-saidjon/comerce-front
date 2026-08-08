@@ -5,17 +5,17 @@ import Link from 'next/link';
 
 import { GenerationWizard } from '@/features/generation-create';
 import { ROUTES } from '@/shared/config/routes';
+import { Button } from '@/shared/ui';
 
 export function GenerationNewPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5">
-      <Link
-        href={ROUTES.generations}
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 transition-colors hover:text-slate-900"
-      >
-        <ArrowLeft className="size-4" />
-        Generatsiyalar
-      </Link>
+      <Button asChild variant="ghost" size="sm" className="-ml-3">
+        <Link href={ROUTES.generations}>
+          <ArrowLeft />
+          Generatsiyalar
+        </Link>
+      </Button>
 
       <GenerationWizard />
     </div>

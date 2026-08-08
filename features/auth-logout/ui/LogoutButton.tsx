@@ -3,7 +3,7 @@
 import { LogOut } from 'lucide-react';
 
 import { cn } from '@/shared/lib/cn';
-import { Spinner } from '@/shared/ui';
+import { Button } from '@/shared/ui';
 import { useLogout } from '../model/use-logout';
 
 export function LogoutButton({
@@ -18,25 +18,20 @@ export function LogoutButton({
   const { logout, isLoading } = useLogout();
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size={showLabel ? 'sm' : 'icon-sm'}
       onClick={() => void logout()}
-      disabled={isLoading}
+      loading={isLoading}
       title={label}
       aria-label={label}
       className={cn(
-        'inline-flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium',
-        'text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600',
-        'disabled:pointer-events-none disabled:opacity-50',
+        'text-muted-foreground hover:bg-destructive/10 hover:text-destructive',
         className,
       )}
     >
-      {isLoading ? (
-        <Spinner className="size-4" />
-      ) : (
-        <LogOut className="size-4 shrink-0" />
-      )}
+      {isLoading ? null : <LogOut />}
       {showLabel ? <span>{label}</span> : null}
-    </button>
+    </Button>
   );
 }

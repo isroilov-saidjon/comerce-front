@@ -1,14 +1,15 @@
-import { Badge, type BadgeTone } from '@/shared/ui';
+import { Badge, type BadgeVariant } from '@/shared/ui';
 import { USER_STATUS, type UserStatus } from '../model/types';
 
-const STATUS_VIEW: Record<UserStatus, { label: string; tone: BadgeTone }> = {
-  [USER_STATUS.PENDING]: { label: 'Tasdiq kutilmoqda', tone: 'warning' },
-  [USER_STATUS.ACTIVE]: { label: 'Faol', tone: 'success' },
-  [USER_STATUS.BLOCKED]: { label: 'Bloklangan', tone: 'danger' },
-};
+const STATUS_VIEW: Record<UserStatus, { label: string; variant: BadgeVariant }> =
+  {
+    [USER_STATUS.PENDING]: { label: 'Tasdiq kutilmoqda', variant: 'warning' },
+    [USER_STATUS.ACTIVE]: { label: 'Faol', variant: 'success' },
+    [USER_STATUS.BLOCKED]: { label: 'Bloklangan', variant: 'destructive' },
+  };
 
 export function UserStatusBadge({ status }: { status: UserStatus }) {
   const view = STATUS_VIEW[status];
 
-  return <Badge tone={view.tone}>{view.label}</Badge>;
+  return <Badge variant={view.variant}>{view.label}</Badge>;
 }

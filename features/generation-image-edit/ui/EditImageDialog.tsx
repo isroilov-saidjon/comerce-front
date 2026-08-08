@@ -1,11 +1,18 @@
 'use client';
 
-import { Wand2 } from 'lucide-react';
+import { OctagonX, Wand2 } from 'lucide-react';
 import { useState } from 'react';
 
 import { useEditGenerationImageMutation } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
-import { Alert, Button, Field, Modal, Textarea } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  Button,
+  Field,
+  Modal,
+  Textarea,
+} from '@/shared/ui';
 import { EDIT_PROMPT_MAX, editPromptSchema } from '../model/schema';
 
 /**
@@ -55,14 +62,14 @@ export function EditImageDialog({
   return (
     <>
       <Button
-        variant="secondary"
+        variant="outline"
         size="sm"
         disabled={disabled}
-        icon={<Wand2 className="size-3.5" />}
         onClick={() => {
           setOpen(true);
         }}
       >
+        <Wand2 />
         Tahrirlash
       </Button>
 
@@ -103,7 +110,7 @@ export function EditImageDialog({
               rows={4}
               maxLength={EDIT_PROMPT_MAX}
               value={prompt}
-              invalid={Boolean(error)}
+              aria-invalid={Boolean(error)}
               placeholder="Fonni iliqroq bej rangga o‘zgartir va soyani yumshoqroq qil"
               onChange={(event) => {
                 setPrompt(event.target.value);
@@ -112,7 +119,12 @@ export function EditImageDialog({
             />
           </Field>
 
-          {error ? <Alert tone="error">{error}</Alert> : null}
+          {error ? (
+            <Alert variant="destructive">
+              <OctagonX />
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          ) : null}
         </div>
       </Modal>
     </>

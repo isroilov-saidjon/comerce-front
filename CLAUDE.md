@@ -23,6 +23,12 @@ entities → shared`). Batafsil: `AGENTS.md`, "Kod tuzilishi" bo'limi.
 Holat boshqaruvi — Redux Toolkit; barcha backend so'rovlari `shared/api`dagi RTK Query
 `baseApi` orqali (401 → refresh → qayta urinish shu qatlamda avtomatik).
 
+## UI
+Komponentlar bazasi — **shadcn/ui** (`shared/ui`, `components.json`). Ranglar faqat
+semantik token'lar orqali (`bg-primary`, `text-muted-foreground`, ...); palitra
+`app/globals.css`da light/dark uchun aniqlangan, mavzu `next-themes` bilan boshqariladi.
+Batafsil: `AGENTS.md`, "UI qatlami" bo'limi.
+
 ## Backend bilan bog'lanish
 API kontrakti backend repo'sida Swagger/OpenAPI sifatida yuritiladi. Kontrakt o'zgarganda
 backend jamoasi PR tavsifida xabar beradi; shu asosda bu repo'dagi API klient/tiplar

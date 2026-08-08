@@ -1,11 +1,11 @@
 'use client';
 
-import { CircleSlash } from 'lucide-react';
+import { CircleSlash, OctagonX } from 'lucide-react';
 import { useState } from 'react';
 
 import { useCancelGenerationRequestMutation } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
-import { Alert, Button, Modal } from '@/shared/ui';
+import { Alert, AlertDescription, Button, Modal } from '@/shared/ui';
 
 /**
  * So'rovni bekor qilish.
@@ -32,13 +32,13 @@ export function CancelGenerationButton({ requestId }: { requestId: string }) {
   return (
     <>
       <Button
-        variant="secondary"
+        variant="outline"
         size="sm"
-        icon={<CircleSlash className="size-3.5" />}
         onClick={() => {
           setOpen(true);
         }}
       >
+        <CircleSlash />
         Bekor qilish
       </Button>
 
@@ -62,7 +62,7 @@ export function CancelGenerationButton({ requestId }: { requestId: string }) {
               Yo‘q
             </Button>
             <Button
-              variant="danger"
+              variant="destructive"
               size="sm"
               loading={isLoading}
               onClick={() => void confirm()}
@@ -72,7 +72,16 @@ export function CancelGenerationButton({ requestId }: { requestId: string }) {
           </>
         }
       >
-        {error ? <Alert tone="error">{error}</Alert> : null}
+        {error ? (
+          <Alert variant="destructive">
+            <OctagonX />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            Bu amalni orqaga qaytarib bo‘lmaydi.
+          </p>
+        )}
       </Modal>
     </>
   );

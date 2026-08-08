@@ -29,12 +29,12 @@ export function PermissionGuard({
   if (!allowed) {
     return (
       <EmptyState
-        icon={<ShieldOff className="size-5" />}
+        icon={<ShieldOff />}
         title="Ruxsat yo‘q"
         description="Bu bo‘limga kirish uchun ruxsatingiz yetarli emas. Kerak bo‘lsa administratorga murojaat qiling."
         action={
           <Button
-            variant="secondary"
+            variant="outline"
             onClick={() => {
               router.replace(ROUTES.dashboard);
             }}

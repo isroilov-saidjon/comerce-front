@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, Quote } from 'lucide-react';
+import { Download, OctagonX, Quote } from 'lucide-react';
 import { useState } from 'react';
 
 import {
@@ -11,7 +11,14 @@ import {
 import { EditImageDialog } from '@/features/generation-image-edit';
 import { SelectImageButton } from '@/features/generation-image-select';
 import { cn } from '@/shared/lib/cn';
-import { Alert, Badge } from '@/shared/ui';
+import {
+  Alert,
+  AlertDescription,
+  Badge,
+  Button,
+  ToggleGroup,
+  ToggleGroupItem,
+} from '@/shared/ui';
 import type { VariantGroup } from '../model/group-by-variant';
 
 export function VariantCard({
@@ -38,10 +45,10 @@ export function VariantCard({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-2xl bg-white ring-1 transition',
+        'overflow-hidden rounded-xl bg-elevated transition-colors',
         image.isSelected
-          ? 'ring-2 ring-emerald-500'
-          : 'ring-slate-200/80',
+          ? 'border-2 border-primary'
+          : 'border border-border hover:border-border-strong',
       )}
     >
       <div className="relative">
@@ -51,62 +58,79 @@ export function VariantCard({
           aspectRatio={aspectRatio}
         />
 
-        <div className="absolute top-2 left-2 flex items-center gap-1.5">
-          <Badge tone="neutral" className="bg-white/90 backdrop-blur-sm">
+        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+          <Badge variant="muted" className="bg-background/85 backdrop-blur-sm">
             Variant {group.position + 1}
           </Badge>
-          {image.isSelected ? <Badge tone="success">Asosiy</Badge> : null}
         </div>
 
+        {image.isSelected ? (
+          <Badge className="absolute top-2.5 right-2.5 bg-primary text-white">
+            Asosiy
+          </Badge>
+        ) : null}
+
+        {/* Yuklab olish pastda — yuqori o'ng burchakni "Asosiy" nishoni oladi. */}
         {isReady && image.url ? (
-          <a
-            href={image.url}
-            download
-            target="_blank"
-            rel="noreferrer"
-            title="Yuklab olish"
-            aria-label="Yuklab olish"
-            className="absolute top-2 right-2 rounded-lg bg-white/90 p-1.5 text-slate-600 shadow-sm backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+          <Button
+            asChild
+            variant="outline"
+            size="icon-sm"
+            className="absolute right-2.5 bottom-2.5 border-border bg-background/85 backdrop-blur-sm hover:text-icon-accent"
           >
-            <Download className="size-4" />
-          </a>
+            <a
+              href={image.url}
+              download
+              target="_blank"
+              rel="noreferrer"
+              title="Yuklab olish"
+              aria-label="Yuklab olish"
+            >
+              <Download />
+            </a>
+          </Button>
         ) : null}
       </div>
 
       <div className="space-y-3 p-3.5">
         {group.versions.length > 1 ? (
           <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-[12px] text-slate-400">Versiya:</span>
-            {group.versions.map((version, index) => (
-              <button
-                key={version.id}
-                type="button"
-                onClick={() => {
-                  setVersionIndex(index);
-                }}
-                aria-pressed={index === versionIndex}
-                className={cn(
-                  'rounded-md px-2 py-0.5 text-[12px] font-medium tabular-nums transition-colors',
-                  index === versionIndex
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
-                )}
-              >
-                v{version.version}
-              </button>
-            ))}
+            <span className="mr-1 text-xs text-muted-foreground">
+              Versiya:
+            </span>
+            <ToggleGroup
+              type="single"
+              size="sm"
+              value={String(versionIndex)}
+              onValueChange={(value) => {
+                if (value) setVersionIndex(Number(value));
+              }}
+            >
+              {group.versions.map((version, index) => (
+                <ToggleGroupItem
+                  key={version.id}
+                  value={String(index)}
+                  className="h-6 px-2 text-xs tabular-nums"
+                >
+                  v{version.version}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
           </div>
         ) : null}
 
         {image.editPrompt ? (
-          <p className="flex gap-1.5 text-[12.5px] leading-relaxed text-slate-500">
-            <Quote className="mt-0.5 size-3 shrink-0 text-slate-300" />
+          <p className="flex gap-1.5 text-xs leading-relaxed text-muted-foreground">
+            <Quote className="mt-0.5 size-3 shrink-0 opacity-60" />
             <span className="line-clamp-2">{image.editPrompt}</span>
           </p>
         ) : null}
 
         {isFailed && image.errorMessage ? (
-          <Alert tone="error">{image.errorMessage}</Alert>
+          <Alert variant="destructive">
+            <OctagonX />
+            <AlertDescription>{image.errorMessage}</AlertDescription>
+          </Alert>
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2">

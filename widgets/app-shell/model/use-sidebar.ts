@@ -19,7 +19,7 @@ export function useSidebarCollapsed() {
 }
 
 /** Joriy sahifa sarlavhasi — navigatsiya ro'yxatidan olinadi. */
-export function useCurrentPageTitle(fallback = 'CoMerce'): string {
+export function useCurrentPageTitle(fallback = 'Comerce'): string {
   const pathname = usePathname() ?? '';
 
   const match = NAV_GROUPS.flatMap((group) => group.items)

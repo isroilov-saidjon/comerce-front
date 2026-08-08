@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, RefreshCw, Sparkles } from 'lucide-react';
+import { OctagonX, Plus, RefreshCw, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 import {
@@ -12,9 +12,14 @@ import { ROUTES } from '@/shared/config/routes';
 import { formatRelative } from '@/shared/lib/format';
 import {
   Alert,
+  AlertDescription,
   Button,
   Card,
+  CardAction,
+  CardContent,
+  CardDescription,
   CardHeader,
+  CardTitle,
   EmptyState,
   Skeleton,
 } from '@/shared/ui';
@@ -35,40 +40,39 @@ export function RecentGenerations({
   onRetry: () => void;
 }) {
   return (
-    <Card>
-      <CardHeader
-        title="So‘nggi generatsiyalar"
-        description={
-          isLive ? 'Jonli yangilanmoqda' : 'Oxirgi so‘rovlaringiz'
-        }
-        action={
+    <Card className="gap-0 overflow-hidden py-0">
+      <CardHeader className="border-b px-5 py-4">
+        <CardTitle className="text-base">So‘nggi generatsiyalar</CardTitle>
+        <CardDescription className="text-sm">
+          {isLive ? 'Jonli yangilanmoqda' : 'Oxirgi so‘rovlaringiz'}
+        </CardDescription>
+        <CardAction>
           <Button
             variant="ghost"
             size="sm"
             onClick={onRetry}
             loading={isFetching && !isLoading}
-            icon={<RefreshCw className="size-3.5" />}
           >
+            {isFetching && !isLoading ? null : <RefreshCw />}
             Yangilash
           </Button>
-        }
-      />
+        </CardAction>
+      </CardHeader>
 
       {error ? (
-        <div className="p-4">
-          <Alert
-            tone="error"
-            action={
-              <Button variant="secondary" size="sm" onClick={onRetry}>
+        <CardContent className="p-4">
+          <Alert variant="destructive">
+            <OctagonX />
+            <AlertDescription>
+              <p>{getApiErrorMessage(error)}</p>
+              <Button variant="outline" size="sm" onClick={onRetry}>
                 Qayta urinish
               </Button>
-            }
-          >
-            {getApiErrorMessage(error)}
+            </AlertDescription>
           </Alert>
-        </div>
+        </CardContent>
       ) : isLoading ? (
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y">
           {Array.from({ length: 4 }).map((_, index) => (
             <li key={index} className="flex items-center gap-4 px-5 py-3.5">
               <Skeleton className="h-4 flex-1" />
@@ -79,32 +83,31 @@ export function RecentGenerations({
         </ul>
       ) : items.length === 0 ? (
         <EmptyState
-          icon={<Sparkles className="size-5" />}
+          icon={<Sparkles />}
           title="Hali generatsiya yo‘q"
           description="Mahsulot rasmini yuklab, birinchi kartochkani generatsiya qiling."
           action={
-            <Link
-              href={ROUTES.generationNew}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-            >
-              <Plus className="size-4" />
-              Yangi generatsiya
-            </Link>
+            <Button asChild>
+              <Link href={ROUTES.generationNew}>
+                <Plus />
+                Yangi generatsiya
+              </Link>
+            </Button>
           }
         />
       ) : (
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y">
           {items.map((item) => (
             <li key={item.id}>
               <Link
                 href={`${ROUTES.generations}/${item.id}`}
-                className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-slate-50/70"
+                className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted/60"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-medium text-slate-900">
+                  <p className="truncate text-sm font-medium">
                     {item.category?.name ?? 'Kategoriyasiz'}
                   </p>
-                  <p className="mt-0.5 truncate text-[12.5px] text-slate-500">
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {item.totalImages} ta variant
                     {item.errorMessage ? ` · ${item.errorMessage}` : ''}
                   </p>
@@ -112,7 +115,7 @@ export function RecentGenerations({
 
                 <GenerationStatusBadge status={item.status} />
 
-                <span className="w-24 shrink-0 text-right text-[12.5px] text-slate-400 tabular-nums">
+                <span className="w-24 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
                   {formatRelative(item.createdAt)}
                 </span>
               </Link>

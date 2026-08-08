@@ -25,12 +25,13 @@ export function StyleReferenceCard({
       onClick={() => onSelect?.(style.id)}
       aria-pressed={selected}
       className={cn(
-        'group relative overflow-hidden rounded-xl bg-white text-left transition',
-        'ring-1 ring-slate-200 hover:ring-slate-300',
-        selected && 'ring-2 ring-blue-600 hover:ring-blue-600',
+        'group relative overflow-hidden rounded-xl text-left transition-colors',
+        selected
+          ? 'border-2 border-primary'
+          : 'border border-border hover:border-border-strong',
       )}
     >
-      <div className="relative aspect-square overflow-hidden bg-slate-100">
+      <div className="relative aspect-square overflow-hidden bg-chip">
         {/* Presigned URL — Next Image optimizatsiyasi bu yerda ortiqcha
             (havola muddatli va domen o'zgaruvchan). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,17 +42,22 @@ export function StyleReferenceCard({
           className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         {selected ? (
-          <span className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm">
-            <Check className="size-3.5" strokeWidth={3} />
+          <span className="absolute top-2 right-2 flex size-5.5 items-center justify-center rounded-full bg-primary text-white">
+            <Check className="size-3" strokeWidth={3} />
           </span>
         ) : null}
       </div>
 
-      <div className="px-3 py-2.5">
-        <p className="truncate text-[13px] font-medium text-slate-900">
+      <div className="bg-elevated px-3 py-2.5">
+        <p
+          className={cn(
+            'truncate text-xs',
+            selected ? 'font-bold' : 'font-semibold text-muted-foreground',
+          )}
+        >
           {style.title}
         </p>
-        <p className="mt-0.5 truncate text-[12px] text-slate-500">
+        <p className="mt-0.5 truncate text-2xs text-muted-foreground/70">
           {style.category?.name ?? 'Umumiy uslub'}
         </p>
       </div>

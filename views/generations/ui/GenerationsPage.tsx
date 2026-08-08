@@ -1,6 +1,12 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, Plus, Sparkles } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  OctagonX,
+  Plus,
+  Sparkles,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -13,14 +19,18 @@ import {
 } from '@/entities/generation';
 import { getApiErrorMessage } from '@/shared/api';
 import { ROUTES } from '@/shared/config/routes';
-import { cn } from '@/shared/lib/cn';
 import { formatRelative } from '@/shared/lib/format';
 import {
   Alert,
+  AlertDescription,
   Button,
   Card,
+  CardContent,
   EmptyState,
   Skeleton,
+  Tabs,
+  TabsList,
+  TabsTrigger,
 } from '@/shared/ui';
 
 const PAGE_SIZE = 20;
@@ -62,57 +72,49 @@ export function GenerationsPage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {FILTERS.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              onClick={() => {
-                setFilter(item.value);
-                setPage(0);
-              }}
-              aria-pressed={filter === item.value}
-              className={cn(
-                'rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors',
-                filter === item.value
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50',
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        <Link
-          href={ROUTES.generationNew}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white shadow-sm shadow-blue-600/25 transition-colors hover:bg-blue-700"
+        <Tabs
+          value={filter}
+          onValueChange={(value) => {
+            setFilter(value as GenerationStatus | 'ALL');
+            setPage(0);
+          }}
         >
-          <Plus className="size-4" />
-          Yangi generatsiya
-        </Link>
+          <TabsList variant="chip" className="flex-wrap">
+            {FILTERS.map((item) => (
+              <TabsTrigger key={item.value} value={item.value}>
+                {item.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+
+        <Button asChild>
+          <Link href={ROUTES.generationNew}>
+            <Plus />
+            Yangi generatsiya
+          </Link>
+        </Button>
       </div>
 
-      <Card>
+      <Card className="gap-0 overflow-hidden py-0">
         {query.error ? (
-          <div className="p-4">
-            <Alert
-              tone="error"
-              action={
+          <CardContent className="p-4">
+            <Alert variant="destructive">
+              <OctagonX />
+              <AlertDescription>
+                <p>{getApiErrorMessage(query.error)}</p>
                 <Button
-                  variant="secondary"
+                  variant="outline"
                   size="sm"
                   onClick={() => void query.refetch()}
                 >
                   Qayta urinish
                 </Button>
-              }
-            >
-              {getApiErrorMessage(query.error)}
+              </AlertDescription>
             </Alert>
-          </div>
+          </CardContent>
         ) : query.isLoading ? (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y">
             {Array.from({ length: 6 }).map((_, index) => (
               <li key={index} className="flex items-center gap-4 px-5 py-4">
                 <Skeleton className="h-4 flex-1" />
@@ -123,7 +125,7 @@ export function GenerationsPage() {
           </ul>
         ) : (query.data?.items.length ?? 0) === 0 ? (
           <EmptyState
-            icon={<Sparkles className="size-5" />}
+            icon={<Sparkles />}
             title={
               filter === 'ALL'
                 ? 'Hali generatsiya yo‘q'
@@ -136,29 +138,28 @@ export function GenerationsPage() {
             }
             action={
               filter === 'ALL' ? (
-                <Link
-                  href={ROUTES.generationNew}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-                >
-                  <Plus className="size-4" />
-                  Yangi generatsiya
-                </Link>
+                <Button asChild>
+                  <Link href={ROUTES.generationNew}>
+                    <Plus />
+                    Yangi generatsiya
+                  </Link>
+                </Button>
               ) : null
             }
           />
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y">
             {query.data?.items.map((item) => (
               <li key={item.id}>
                 <Link
                   href={`${ROUTES.generations}/${item.id}`}
-                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-slate-50/70"
+                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/60"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13.5px] font-medium text-slate-900">
+                    <p className="truncate text-sm font-medium">
                       {item.category?.name ?? 'Kategoriyasiz'}
                     </p>
-                    <p className="mt-0.5 truncate text-[12.5px] text-slate-500">
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
                       {item.totalImages} ta variant
                       {item.errorMessage ? ` · ${item.errorMessage}` : ''}
                     </p>
@@ -166,7 +167,7 @@ export function GenerationsPage() {
 
                   <GenerationStatusBadge status={item.status} />
 
-                  <span className="w-24 shrink-0 text-right text-[12.5px] text-slate-400 tabular-nums">
+                  <span className="w-24 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
                     {formatRelative(item.createdAt)}
                   </span>
                 </Link>
@@ -178,25 +179,25 @@ export function GenerationsPage() {
 
       {pageCount > 1 ? (
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[13px] text-slate-500 tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, total)} /{' '}
             {total}
           </span>
 
           <div className="flex items-center gap-2">
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               disabled={page === 0}
-              icon={<ChevronLeft className="size-3.5" />}
               onClick={() => {
                 setPage((value) => Math.max(0, value - 1));
               }}
             >
+              <ChevronLeft />
               Oldingi
             </Button>
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               disabled={page >= pageCount - 1}
               onClick={() => {
@@ -204,7 +205,7 @@ export function GenerationsPage() {
               }}
             >
               Keyingisi
-              <ChevronRight className="size-3.5" />
+              <ChevronRight />
             </Button>
           </div>
         </div>
