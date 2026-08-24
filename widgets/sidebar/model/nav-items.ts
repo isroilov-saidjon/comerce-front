@@ -62,10 +62,9 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       },
       {
         href: ROUTES.publishJobs,
-        label: 'Uzum’ga chop etish',
+        label: 'Uzum’ga chiqarish',
         icon: Send,
         permissions: [PERMISSIONS.UZUM_PUBLISH],
-        soon: true,
       },
       {
         // Ruxsat talab qilmaydi — kalkulyator hech qanday ma'lumot olmaydi.

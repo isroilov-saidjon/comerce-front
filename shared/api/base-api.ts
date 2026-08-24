@@ -115,6 +115,9 @@ export const API_TAGS = {
   GenerationRequest: 'GenerationRequest',
   Category: 'Category',
   Style: 'Style',
+  Product: 'Product',
+  UzumExport: 'UzumExport',
+  UzumSeller: 'UzumSeller',
 } as const;
 
 export const baseApi = createApi({

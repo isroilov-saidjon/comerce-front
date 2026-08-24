@@ -29,6 +29,13 @@ semantik token'lar orqali (`bg-primary`, `text-muted-foreground`, ...); palitra
 `app/globals.css`da light/dark uchun aniqlangan, mavzu `next-themes` bilan boshqariladi.
 Batafsil: `AGENTS.md`, "UI qatlami" bo'limi.
 
+## Uzum'ga chiqarish
+Uzum Seller API'da **mahsulot yaratadigan endpoint yo'q** — yaratish oqimi ommaviy
+yuklash fayli (`.xlsm`) orqali ketadi: backend faylni quradi → foydalanuvchi uni Uzum
+shaxsiy kabinetiga qo'lda yuklaydi → `POST /uzum/seller/sync` kartochkalarni topib
+`PUBLISHED` qiladi. Fayl yaratish ikki bosqichli: `preview` → `confirmed: true`.
+Kontrakt: backend repo'sidagi `docs/api/Uzum.md`.
+
 ## Backend bilan bog'lanish
 API kontrakti backend repo'sida Swagger/OpenAPI sifatida yuritiladi. Kontrakt o'zgarganda
 backend jamoasi PR tavsifida xabar beradi; shu asosda bu repo'dagi API klient/tiplar
