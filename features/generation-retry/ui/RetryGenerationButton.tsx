@@ -34,7 +34,7 @@ export function RetryGenerationButton({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="flex flex-col items-end gap-2">
       <Button
         variant="outline"
         size="sm"
@@ -46,8 +46,8 @@ export function RetryGenerationButton({
       </Button>
 
       {error ? (
-        <Alert variant="destructive">
-          <OctagonX />
+        <Alert variant="destructive" className="text-sm max-w-xs">
+          <OctagonX className="size-4" />
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       ) : null}

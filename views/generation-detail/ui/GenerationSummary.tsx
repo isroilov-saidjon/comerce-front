@@ -55,22 +55,22 @@ export function GenerationSummary({
         {rows.map((row) => (
           <div
             key={row.label}
-            className="flex items-baseline justify-between gap-4 px-5 py-2.5"
+            className="flex items-baseline justify-between gap-4 px-5 py-3"
           >
             <dt className="text-sm text-muted-foreground">{row.label}</dt>
-            <dd className="text-right text-sm font-medium">{row.value}</dd>
+            <dd className="text-right text-sm font-medium tabular-nums">{row.value}</dd>
           </div>
         ))}
       </dl>
 
       {settings.description || settings.ctaText ? (
-        <div className="space-y-3 border-t px-5 py-4">
+        <div className="space-y-4 border-t px-5 py-4">
           {settings.description ? (
             <div>
               <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Tavsif
               </p>
-              <p className="mt-1 text-sm leading-relaxed">
+              <p className="mt-2 text-sm leading-relaxed">
                 {settings.description}
               </p>
             </div>
@@ -81,7 +81,7 @@ export function GenerationSummary({
               <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 CTA matni
               </p>
-              <p className="mt-1 text-sm">{settings.ctaText}</p>
+              <p className="mt-2 text-sm">{settings.ctaText}</p>
             </div>
           ) : null}
         </div>

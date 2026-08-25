@@ -70,8 +70,8 @@ export function GenerationsPage() {
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto w-full max-w-5xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <Tabs
           value={filter}
           onValueChange={(value) => {
@@ -88,9 +88,9 @@ export function GenerationsPage() {
           </TabsList>
         </Tabs>
 
-        <Button asChild>
+        <Button asChild className="gap-2">
           <Link href={ROUTES.generationNew}>
-            <Plus />
+            <Plus className="size-4" />
             Yangi generatsiya
           </Link>
         </Button>
@@ -98,14 +98,15 @@ export function GenerationsPage() {
 
       <Card className="gap-0 overflow-hidden py-0">
         {query.error ? (
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <Alert variant="destructive">
-              <OctagonX />
+              <OctagonX className="size-4" />
               <AlertDescription>
                 <p>{getApiErrorMessage(query.error)}</p>
                 <Button
                   variant="outline"
                   size="sm"
+                  className="mt-3"
                   onClick={() => void query.refetch()}
                 >
                   Qayta urinish
@@ -116,7 +117,7 @@ export function GenerationsPage() {
         ) : query.isLoading ? (
           <ul className="divide-y">
             {Array.from({ length: 6 }).map((_, index) => (
-              <li key={index} className="flex items-center gap-4 px-5 py-4">
+              <li key={index} className="flex items-center gap-4 px-6 py-4">
                 <Skeleton className="h-4 flex-1" />
                 <Skeleton className="h-5 w-24 rounded-full" />
                 <Skeleton className="h-4 w-16" />
@@ -153,13 +154,13 @@ export function GenerationsPage() {
               <li key={item.id}>
                 <Link
                   href={`${ROUTES.generations}/${item.id}`}
-                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/60"
+                  className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-muted/50"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">
                       {item.category?.name ?? 'Kategoriyasiz'}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                    <p className="mt-1 truncate text-xs text-muted-foreground">
                       {item.totalImages} ta variant
                       {item.errorMessage ? ` · ${item.errorMessage}` : ''}
                     </p>
@@ -167,7 +168,7 @@ export function GenerationsPage() {
 
                   <GenerationStatusBadge status={item.status} />
 
-                  <span className="w-24 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+                  <span className="w-28 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
                     {formatRelative(item.createdAt)}
                   </span>
                 </Link>
@@ -178,7 +179,7 @@ export function GenerationsPage() {
       </Card>
 
       {pageCount > 1 ? (
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-4">
           <span className="text-sm text-muted-foreground tabular-nums">
             {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, total)} /{' '}
             {total}
@@ -193,7 +194,7 @@ export function GenerationsPage() {
                 setPage((value) => Math.max(0, value - 1));
               }}
             >
-              <ChevronLeft />
+              <ChevronLeft className="size-4" />
               Oldingi
             </Button>
             <Button
@@ -205,7 +206,7 @@ export function GenerationsPage() {
               }}
             >
               Keyingisi
-              <ChevronRight />
+              <ChevronRight className="size-4" />
             </Button>
           </div>
         </div>

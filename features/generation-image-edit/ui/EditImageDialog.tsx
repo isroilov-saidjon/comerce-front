@@ -64,12 +64,13 @@ export function EditImageDialog({
       <Button
         variant="outline"
         size="sm"
+        className="bg-background/90 backdrop-blur-sm"
         disabled={disabled}
         onClick={() => {
           setOpen(true);
         }}
       >
-        <Wand2 />
+        <Wand2 className="size-4" />
         Tahrirlash
       </Button>
 

@@ -26,27 +26,27 @@
 :root {
   --radius: 0.75rem;
 
-  --background: #fcfafd;
-  --foreground: #060508;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
 
   --card: #ffffff;
-  --card-foreground: #060508;
+  --card-foreground: #0a0a0a;
 
-  --popover: #f3ecfa;
-  --popover-foreground: #060508;
+  --popover: #f5f5f5;
+  --popover-foreground: #0a0a0a;
 
-  --primary: #813bcc;
+  --primary: #3b82f6;
   --primary-foreground: #ffffff;
 
-  --secondary: #ece1f7;
-  --secondary-foreground: #060508;
+  --secondary: #e5e5e5;
+  --secondary-foreground: #0a0a0a;
 
   /* shadcn semantikasi: hover/highlight yuzasi */
-  --accent: #f3ecfa;
-  --accent-foreground: #060508;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
 
-  --muted: #f3ecfa;
-  --muted-foreground: #6b6572;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
 
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
@@ -55,59 +55,59 @@
   --warning: #b4790a;
   --info: #0284c7;
 
-  --border: #e5dcf0;
-  --input: #d3bfe8;
-  --ring: #813bcc;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #3b82f6;
 
   /* Dizaynga xos qo'shimcha token'lar */
-  --brand-accent: #9f4cf9;
-  --surface-2: #f6f1fb;
-  --elevated: #f3ecfa;
-  --chip: #ece1f7;
-  --border-strong: #d3bfe8;
-  --border-accent: #c9a3e8;
-  --icon-accent: #813bcc;
-  --num-muted: #d9cbe8;
-  --text-soft: #3a2350;
-  --on-accent: #4a2166;
+  --brand-accent: #6366f1;
+  --surface-2: #f5f5f5;
+  --elevated: #ffffff;
+  --chip: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --border-accent: #a3a3a3;
+  --icon-accent: #3b82f6;
+  --num-muted: #d4d4d4;
+  --text-soft: #525252;
+  --on-accent: #404040;
 
-  --chart-1: #813bcc;
-  --chart-2: #9f4cf9;
-  --chart-3: #c9a3e8;
-  --chart-4: #5b21a6;
-  --chart-5: #d9cbe8;
+  --chart-1: #3b82f6;
+  --chart-2: #6366f1;
+  --chart-3: #a3a3a3;
+  --chart-4: #2563eb;
+  --chart-5: #d4d4d4;
 
-  --sidebar: #f6f1fb;
-  --sidebar-foreground: #060508;
-  --sidebar-primary: #813bcc;
+  --sidebar: #f5f5f5;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3ecfa;
-  --sidebar-accent-foreground: #060508;
-  --sidebar-border: #e5dcf0;
-  --sidebar-ring: #813bcc;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #3b82f6;
 }
 
 .dark {
-  --background: #030104;
-  --foreground: #f7f6f9;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
 
-  --card: #0d0910;
-  --card-foreground: #f7f6f9;
+  --card: #121212;
+  --card-foreground: #f5f5f5;
 
-  --popover: #170f1e;
-  --popover-foreground: #f7f6f9;
+  --popover: #1a1a1a;
+  --popover-foreground: #f5f5f5;
 
-  --primary: #7832c3;
+  --primary: #3b82f6;
   --primary-foreground: #ffffff;
 
-  --secondary: #1c1420;
-  --secondary-foreground: #f7f6f9;
+  --secondary: #262626;
+  --secondary-foreground: #f5f5f5;
 
-  --accent: #170f1e;
-  --accent-foreground: #f7f6f9;
+  --accent: #1a1a1a;
+  --accent-foreground: #f5f5f5;
 
-  --muted: #170f1e;
-  --muted-foreground: #a89db3;
+  --muted: #1a1a1a;
+  --muted-foreground: #a3a3a3;
 
   --destructive: #f87171;
   --destructive-foreground: #1a0508;
@@ -116,54 +116,52 @@
   --warning: #fbbf24;
   --info: #38bdf8;
 
-  --border: #241531;
-  --input: #2e1c3d;
-  --ring: #7832c3;
+  --border: #262626;
+  --input: #333333;
+  --ring: #3b82f6;
 
-  --brand-accent: #5906b2;
-  --surface-2: #0a070d;
-  --elevated: #170f1e;
-  --chip: #1c1420;
-  --border-strong: #2e1c3d;
-  --border-accent: #4c2d6e;
-  --icon-accent: #c9a3f5;
-  --num-muted: #3d2b52;
-  --text-soft: #e6dcf0;
-  --on-accent: #e6d9f5;
+  --brand-accent: #6366f1;
+  --surface-2: #0f0f0f;
+  --elevated: #1a1a1a;
+  --chip: #262626;
+  --border-strong: #333333;
+  --border-accent: #525252;
+  --icon-accent: #60a5fa;
+  --num-muted: #404040;
+  --text-soft: #d4d4d4;
+  --on-accent: #e5e5e5;
 
-  --chart-1: #7832c3;
-  --chart-2: #9f4cf9;
-  --chart-3: #c9a3f5;
-  --chart-4: #5906b2;
-  --chart-5: #4c2d6e;
+  --chart-1: #3b82f6;
+  --chart-2: #6366f1;
+  --chart-3: #a3a3a3;
+  --chart-4: #2563eb;
+  --chart-5: #525252;
 
-  --sidebar: #0a070d;
-  --sidebar-foreground: #f7f6f9;
-  --sidebar-primary: #7832c3;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #170f1e;
-  --sidebar-accent-foreground: #f7f6f9;
-  --sidebar-border: #241531;
-  --sidebar-ring: #7832c3;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #262626;
+  --sidebar-ring: #3b82f6;
 }
 
 @theme inline {
-  /* Manrope — matn, Sora — sarlavha va raqamlar (dizayn shunday) */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-manrope), sans-serif;
+  /* Inter — professional sans-serif for all text */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /*
-    Shrift shkalasi Tailwind sukutidan ~1-1.5px kattaroq — dizayndagi
-    kichik matnlar ekranda juda mayda ko'rinardi. Komponentlarda `text-[13px]`
-    kabi qiymatlar ishlatilmaydi: o'lcham faqat shu yerdan boshqariladi.
-      2xs 12px · xs 13px · sm 14.5px · base 16px
+    Improved font scale for better readability
+    Slightly larger base size with improved line heights
   */
   --text-2xs: 0.75rem;
   --text-2xs--line-height: 1.125rem;
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.25rem;
-  --text-sm: 0.90625rem;
-  --text-sm--line-height: 1.375rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

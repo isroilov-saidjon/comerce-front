@@ -14,6 +14,7 @@ export {
   AccordionTrigger,
 } from './accordion';
 export { Alert, AlertDescription, AlertTitle } from './alert';
+export { ExpandableAlert } from './expandable-alert';
 export {
   AlertDialog,
   AlertDialogAction,

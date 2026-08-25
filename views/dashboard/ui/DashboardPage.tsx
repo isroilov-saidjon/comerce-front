@@ -81,30 +81,28 @@ export function DashboardPage() {
             />
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <RecentGenerations
-                items={recent.data?.items ?? []}
-                isLoading={recent.isLoading}
-                isFetching={recent.isFetching}
-                error={recent.error}
-                isLive={isLive}
-                onRetry={() => void recent.refetch()}
-              />
-            </div>
-            <AccessSummary />
+          <div>
+            <RecentGenerations
+              items={recent.data?.items ?? []}
+              isLoading={recent.isLoading}
+              isFetching={recent.isFetching}
+              error={recent.error}
+              isLive={isLive}
+              onRetry={() => void recent.refetch()}
+            />
+            {/* <AccessSummary /> */}
           </div>
         </>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+        <div className="grid gap-5">
+          <Card>
             <EmptyState
               icon={<Lock />}
               title="Generatsiya bo‘limi yopiq"
               description="Bu ma’lumotlarni ko‘rish uchun “Generatsiya qilish” ruxsati kerak. Administratorga murojaat qiling."
             />
           </Card>
-          <AccessSummary />
+          {/* <AccessSummary /> */}
         </div>
       )}
     </div>
