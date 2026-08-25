@@ -10,12 +10,12 @@ const alertVariants = cva(
       variant: {
         default: "bg-card text-card-foreground",
         destructive:
-          "border-destructive/25 bg-destructive/8 text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current",
+          "border-destructive/20 bg-destructive/5 text-destructive *:data-[slot=alert-description]:text-destructive/80 [&>svg]:text-current",
         success:
-          "border-success/25 bg-success/8 text-success *:data-[slot=alert-description]:text-success/90 [&>svg]:text-current",
+          "border-success/20 bg-success/5 text-success *:data-[slot=alert-description]:text-success/80 [&>svg]:text-current",
         warning:
-          "border-warning/25 bg-warning/8 text-warning *:data-[slot=alert-description]:text-warning/90 [&>svg]:text-current",
-        info: "border-info/25 bg-info/8 text-info *:data-[slot=alert-description]:text-info/90 [&>svg]:text-current",
+          "border-warning/20 bg-warning/5 text-warning *:data-[slot=alert-description]:text-warning/80 [&>svg]:text-current",
+        info: "border-info/20 bg-info/5 text-info *:data-[slot=alert-description]:text-info/80 [&>svg]:text-current",
       },
     },
     defaultVariants: {
@@ -44,7 +44,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight",
+        "col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight text-sm",
         className
       )}
       {...props}
@@ -60,7 +60,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed",
+        "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground/80 [&_p]:leading-relaxed",
         className
       )}
       {...props}

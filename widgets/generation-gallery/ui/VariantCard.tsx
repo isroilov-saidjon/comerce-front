@@ -1,19 +1,17 @@
 'use client';
 
-import { Download, OctagonX, Quote } from 'lucide-react';
-import { useState } from 'react';
+import { Bookmark, Download, Quote } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import {
   GENERATION_IMAGE_STATUS,
   GenerationImagePreview,
+  useSelectGenerationImageMutation,
   type ImageAspectRatio,
 } from '@/entities/generation';
 import { EditImageDialog } from '@/features/generation-image-edit';
-import { SelectImageButton } from '@/features/generation-image-select';
 import { cn } from '@/shared/lib/cn';
 import {
-  Alert,
-  AlertDescription,
   Badge,
   Button,
   ToggleGroup,
@@ -41,14 +39,29 @@ export function VariantCard({
 
   const isReady = image.status === GENERATION_IMAGE_STATUS.COMPLETED;
   const isFailed = image.status === GENERATION_IMAGE_STATUS.FAILED;
+  const [selectImage, { isLoading: isSelecting }] = useSelectGenerationImageMutation();
+  const [isBookmarked, setIsBookmarked] = useState(false);
+
+  useEffect(() => {
+    const bookmarkKey = `bookmarked-image-${image.id}`;
+    const saved = localStorage.getItem(bookmarkKey);
+    setIsBookmarked(saved === 'true');
+  }, [image.id]);
+
+  const handleBookmark = () => {
+    if (!isReady) return;
+    const newState = !isBookmarked;
+    setIsBookmarked(newState);
+    localStorage.setItem(`bookmarked-image-${image.id}`, String(newState));
+  };
 
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl bg-elevated transition-colors',
+        'overflow-hidden rounded-xl bg-elevated transition-all duration-200',
         image.isSelected
-          ? 'border-2 border-primary'
-          : 'border border-border hover:border-border-strong',
+          ? 'border-2 border-primary shadow-sm'
+          : 'border border-border hover:border-border-strong hover:shadow-sm',
       )}
     >
       <div className="relative">
@@ -58,95 +71,92 @@ export function VariantCard({
           aspectRatio={aspectRatio}
         />
 
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <Badge variant="muted" className="bg-background/85 backdrop-blur-sm">
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          <Badge variant="muted" className="bg-background/90 backdrop-blur-sm text-xs font-medium">
             Variant {group.position + 1}
           </Badge>
         </div>
 
-        {image.isSelected ? (
-          <Badge className="absolute top-2.5 right-2.5 bg-primary text-white">
-            Asosiy
-          </Badge>
-        ) : null}
-
-        {/* Yuklab olish pastda — yuqori o'ng burchakni "Asosiy" nishoni oladi. */}
-        {isReady && image.url ? (
+        {isReady && (
           <Button
-            asChild
-            variant="outline"
-            size="icon-sm"
-            className="absolute right-2.5 bottom-2.5 border-border bg-background/85 backdrop-blur-sm hover:text-icon-accent"
+            variant="ghost"
+            size="icon-xs"
+            className="absolute top-3 right-3 hover:bg-background/80"
+            onClick={handleBookmark}
           >
-            <a
-              href={image.url}
-              download
-              target="_blank"
-              rel="noreferrer"
-              title="Yuklab olish"
-              aria-label="Yuklab olish"
-            >
-              <Download />
-            </a>
+            <Bookmark 
+              className={cn("size-4", isBookmarked && "text-yellow-500")} 
+              fill={isBookmarked ? "currentColor" : "none"}
+            />
           </Button>
-        ) : null}
-      </div>
+        )}
 
-      <div className="space-y-3 p-3.5">
-        {group.versions.length > 1 ? (
-          <div className="flex flex-wrap items-center gap-1">
-            <span className="mr-1 text-xs text-muted-foreground">
-              Versiya:
-            </span>
-            <ToggleGroup
-              type="single"
-              size="sm"
-              value={String(versionIndex)}
-              onValueChange={(value) => {
-                if (value) setVersionIndex(Number(value));
-              }}
-            >
-              {group.versions.map((version, index) => (
-                <ToggleGroupItem
-                  key={version.id}
-                  value={String(index)}
-                  className="h-6 px-2 text-xs tabular-nums"
+        {/* Action buttons at bottom */}
+        {isReady && (
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <EditImageDialog
+              requestId={requestId}
+              imageId={image.id}
+            />
+            {image.url ? (
+              <Button
+                asChild
+                variant="outline"
+                size="icon-sm"
+                className="border-border/50 bg-background/90 backdrop-blur-sm hover:bg-background hover:text-icon-accent transition-colors"
+              >
+                <a
+                  href={image.url}
+                  download
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Yuklab olish"
+                  aria-label="Yuklab olish"
                 >
-                  v{version.version}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+                  <Download className="size-4" />
+                </a>
+              </Button>
+            ) : null}
           </div>
-        ) : null}
-
-        {image.editPrompt ? (
-          <p className="flex gap-1.5 text-xs leading-relaxed text-muted-foreground">
-            <Quote className="mt-0.5 size-3 shrink-0 opacity-60" />
-            <span className="line-clamp-2">{image.editPrompt}</span>
-          </p>
-        ) : null}
-
-        {isFailed && image.errorMessage ? (
-          <Alert variant="destructive">
-            <OctagonX />
-            <AlertDescription>{image.errorMessage}</AlertDescription>
-          </Alert>
-        ) : null}
-
-        <div className="flex flex-wrap items-center gap-2">
-          <SelectImageButton
-            requestId={requestId}
-            imageId={image.id}
-            isSelected={image.isSelected}
-            disabled={!isReady}
-          />
-          <EditImageDialog
-            requestId={requestId}
-            imageId={image.id}
-            disabled={!isReady}
-          />
-        </div>
+        )}
       </div>
+
+      {group.versions.length > 1 || image.editPrompt ? (
+        <div className="space-y-3 p-4 border-t">
+          {group.versions.length > 1 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted-foreground">
+                Versiya:
+              </span>
+              <ToggleGroup
+                type="single"
+                size="sm"
+                value={String(versionIndex)}
+                onValueChange={(value) => {
+                  if (value) setVersionIndex(Number(value));
+                }}
+              >
+                {group.versions.map((version, index) => (
+                  <ToggleGroupItem
+                    key={version.id}
+                    value={String(index)}
+                    className="h-7 px-2.5 text-xs tabular-nums"
+                  >
+                    v{version.version}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </div>
+          ) : null}
+
+          {image.editPrompt ? (
+            <p className="flex gap-1.5 text-xs leading-relaxed text-muted-foreground">
+              <Quote className="mt-0.5 size-3 shrink-0 opacity-60" />
+              <span className="line-clamp-2">{image.editPrompt}</span>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
